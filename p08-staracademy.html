@@ -278,8 +278,8 @@ details.ap[open] summary::after{content:'+';transform:rotate(45deg)}
 .lb img{transform:scale(.97);transition:transform .3s var(--eo)}
 .lb.on img{transform:none}
 /* 첫 화면 연출: 노선이 그려지고 역이 차례로 켜짐 (JS와 모션 허용일 때만) */
-.anim [data-in]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--eo),transform .7s var(--eo)}
-.anim h1[data-in]{transition-delay:.08s}
+.anim [data-in]{opacity:0;transform:translateY(10px);transition:opacity .45s var(--eo),transform .45s var(--eo)}
+.anim h1[data-in]{transition-delay:.04s}
 .anim .route .cap{opacity:0;transition:opacity .6s var(--eo) .3s}
 .anim .track::before{transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--eo) .4s}
 .anim .station .dot{transform:scale(0);transition:transform .45s var(--eo)}
@@ -293,12 +293,12 @@ details.ap[open] summary::after{content:'+';transform:rotate(45deg)}
 .play .station .dot{transform:scale(1)}
 .done .station .dot,.done .station h2,.done .station .q,.done .station .stops,.done .loop{transition-delay:0s}
 .done .station:has(.stops a:hover) .dot,.done .station:has(.stops a:focus-visible) .dot{transform:scale(1.15)}
-.anim .mini b.done::after{transform:scaleX(0);transform-origin:left;transition:transform .5s var(--eo) .2s}
-.anim .mini b.d2::after{transition-delay:.6s}
-.anim .mini span.on i{transform:scale(.3);transition:transform .45s var(--eo) .9s}
+.anim .mini b.done::after{transform:scaleX(0);transform-origin:left;transition:transform .3s var(--eo) .1s}
+.anim .mini b.d2::after{transition-delay:.3s}
+.anim .mini span.on i{transform:scale(.3);transition:transform .25s var(--eo) .45s}
 .play .mini b.done::after{transform:scaleX(1)}.play .mini span.on i{transform:none}
-.anim .term b{transform:scaleX(0);transform-origin:left;transition:transform .9s var(--eo)}
-.anim .term i{transform:scale(0);transition:transform .4s var(--eo) .75s}
+.anim .term b{transform:scaleX(0);transform-origin:left;transition:transform .5s var(--eo)}
+.anim .term i{transform:scale(0);transition:transform .25s var(--eo) .4s}
 .term.seen b{transform:scaleX(1)}.term.seen i{transform:scale(1)}
 @media(max-width:960px){.think{grid-template-columns:1fr;gap:36px}.str3{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){
@@ -339,17 +339,17 @@ details.ap[open] summary::after{content:'+';transform:rotate(45deg)}
 .ls b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4}
 .ls span{display:block;font-size:15px;font-weight:800;color:var(--c)}
 /* 첫 화면 연출: 기획에서 다섯 갈래가 뻗어 나감 */
-.anim .core{opacity:0;transform:translateY(10px);transition:opacity .6s var(--eo) .05s,transform .6s var(--eo) .05s}
-.anim .core::after{transform:scaleX(0);transition:transform .45s var(--eo) .5s}
-.anim .lane::before{transform:scaleY(0);transition:transform .7s var(--eo) .75s}
-.anim .lane::after{transform:scaleX(0);transition:transform .45s var(--eo)}
-.anim .lane .lh,.anim .lane .ls{opacity:0;transform:translateX(-8px);transition:opacity .5s var(--eo),transform .5s var(--eo)}
-.anim .lane:nth-child(1)::after{transition-delay:0.95s}.anim .lane:nth-child(1) .lh,.anim .lane:nth-child(1) .ls{transition-delay:1.10s}
-.anim .lane:nth-child(2)::after{transition-delay:1.07s}.anim .lane:nth-child(2) .lh,.anim .lane:nth-child(2) .ls{transition-delay:1.22s}
-.anim .lane:nth-child(3)::after{transition-delay:1.19s}.anim .lane:nth-child(3) .lh,.anim .lane:nth-child(3) .ls{transition-delay:1.34s}
-.anim .lane:nth-child(4)::after{transition-delay:1.31s}.anim .lane:nth-child(4) .lh,.anim .lane:nth-child(4) .ls{transition-delay:1.46s}
-.anim .lane:nth-child(5)::after{transition-delay:1.43s}.anim .lane:nth-child(5) .lh,.anim .lane:nth-child(5) .ls{transition-delay:1.58s}
-.anim .sub[data-in]{transition-delay:.16s}.anim .meta[data-in]{transition-delay:.22s}.anim .wins[data-in]{transition-delay:.28s}
+.anim .core{opacity:0;transform:translateY(8px);transition:opacity .35s var(--eo),transform .35s var(--eo)}
+.anim .core::after{transform:scaleX(0);transition:transform .25s var(--eo) .15s}
+.anim .lane::before{transform:scaleY(0);transition:transform .3s var(--eo) .25s}
+.anim .lane::after{transform:scaleX(0);transition:transform .25s var(--eo)}
+.anim .lane .lh,.anim .lane .ls{opacity:0;transform:translateX(-6px);transition:opacity .3s var(--eo),transform .3s var(--eo)}
+.anim .lane:nth-child(1)::after{transition-delay:0.30s}.anim .lane:nth-child(1) .lh,.anim .lane:nth-child(1) .ls{transition-delay:0.36s}
+.anim .lane:nth-child(2)::after{transition-delay:0.34s}.anim .lane:nth-child(2) .lh,.anim .lane:nth-child(2) .ls{transition-delay:0.40s}
+.anim .lane:nth-child(3)::after{transition-delay:0.38s}.anim .lane:nth-child(3) .lh,.anim .lane:nth-child(3) .ls{transition-delay:0.44s}
+.anim .lane:nth-child(4)::after{transition-delay:0.42s}.anim .lane:nth-child(4) .lh,.anim .lane:nth-child(4) .ls{transition-delay:0.48s}
+.anim .lane:nth-child(5)::after{transition-delay:0.46s}.anim .lane:nth-child(5) .lh,.anim .lane:nth-child(5) .ls{transition-delay:0.52s}
+.anim .sub[data-in]{transition-delay:.08s}.anim .meta[data-in]{transition-delay:.12s}.anim .wins[data-in]{transition-delay:.16s}
 .hub.go .core,.hub.go .lane .lh,.hub.go .lane .ls{opacity:1;transform:none}
 .hub.go .core::after,.hub.go .lane::after{transform:scaleX(1)}.hub.go .lane::before{transform:scaleY(1)}
 .hub.settled .lane .ls a{transition-delay:0s}
@@ -363,6 +363,19 @@ details.ap[open] summary::after{content:'+';transform:rotate(45deg)}
  .lane:first-child::before{top:-34px}
 }
 @media(max-width:720px){.wins{flex-direction:column;gap:8px}.ls{flex-direction:column}.ls a{width:100%}}
+/* ===== 모바일 보정 ===== */
+.nb{white-space:nowrap}
+@media(max-width:720px){
+ .hero h1{font-size:clamp(32px,9.4vw,38px);line-height:1.2}
+ .ls{flex-direction:row;flex-wrap:wrap;gap:8px}.ls a{width:auto;padding:8px 12px;border-radius:12px}
+ .ls b{font-size:13.5px}.ls span{font-size:14px}
+ .lane{padding:14px 0}.lh p{font-size:14px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;margin:24px -20px 8px;padding:0 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .filters::-webkit-scrollbar{display:none}.filters button{flex:none}
+ .kpi div,.kpi div+div{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:baseline;padding:12px 0}
+ .kpi b{font-size:24px}.kpi span{margin:0;font-size:14px}
+ .tools{gap:8px 16px}.tl{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -375,7 +388,7 @@ details.ap[open] summary::after{content:'+';transform:rotate(45deg)}
 <main class="s-content">
 <section class="dh"><div class="wrap">
 <a class="back" href="index.html#cases">전체 사례 목록</a>
-<div class="top"><div><div class="tags"><span class="tag s-content">콘텐츠</span></div><p class="co dco">㈜월드클래스금융, 2025–2026</p>
+<div class="top"><div><div class="tags"><span class="tag s-content">콘텐츠</span></div><p class="co dco">㈜월드클래스금융, <span class="nb">2025–2026</span></p>
 <h1>폐쇄형 교육 플랫폼을 개방해, 고객이 다시 찾는 채널로 전환하다</h1><p class="lead">로그인해야만 이용할 수 있던 세무사 교육 플랫폼을 개방형으로 개편하는 프로젝트를 기획했습니다. 세무사가 지속적으로 방문할 수 있도록 강의 콘텐츠도 직접 제작했습니다.</p><dl class="path"><div><dt>기존 방식</dt><dd>양질의 강의가 있어도 로그인해야만 확인할 수 있었습니다.</dd></div><div class="new"><dt>새로운 접근</dt><dd>누구나 탐색할 수 있는 홈과 10분 내외의 사례형 콘텐츠로 접근성을 높였습니다.</dd></div></dl></div>
 <button type="button" class="cv" data-zoom="images/db89cff1577b0ddd9d57be58e2dcbdef.png" aria-label="대표 이미지 크게 보기" style="border:0;font:inherit;width:100%"><img src="images/db89cff1577b0ddd9d57be58e2dcbdef.png" alt=""></button></div>
 <div class="kpi"><div><b>21%</b><span>오픈 6개월간 멤버·파트너 세무사 이용률</span></div><div><b>2.3배</b><span>10분 사례형 콘텐츠 ‘별의별답’의 시청 전환, 세미나 녹화본 대비</span></div><div><b>약 50편</b><span>직접 촬영·편집한 강의 및 세미나 영상</span></div></div>
@@ -398,7 +411,7 @@ details.ap[open] summary::after{content:'+';transform:rotate(45deg)}
 <footer class="ft"><div class="wrap">© 2026 박지영</div></footer>
 <div class="lb" id="lb" role="dialog" aria-label="이미지 크게 보기"><img alt=""></div><script>
 (function(){var d=document.documentElement,mo=d.classList.contains('anim');
-function play(){d.classList.add('play');setTimeout(function(){d.classList.add('done');},2600);}
+function play(){d.classList.add('play');setTimeout(function(){d.classList.add('done');},1200);}
 if(mo){requestAnimationFrame(function(){requestAnimationFrame(play);});}else{d.classList.add('play','done');}
 var lb=document.getElementById('lb'),im=lb.querySelector('img'),last=null;
 document.querySelectorAll('[data-zoom]').forEach(function(f){f.addEventListener('click',function(){last=f;im.src=f.getAttribute('data-zoom');lb.classList.add('on');lb.setAttribute('tabindex','-1');lb.focus();});});
@@ -408,7 +421,7 @@ var hd=document.querySelector('.hd');function sc(){hd.classList.toggle('scrolled
 var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
 if('IntersectionObserver' in window&&links.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t);});}
-var hb=document.getElementById('hub');if(hb){var go=function(){hb.classList.add('go');setTimeout(function(){hb.classList.add('settled');},2200);};if(!mo||!('IntersectionObserver' in window)){hb.classList.add('go','settled');}else{var o3=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o3.disconnect();}},{threshold:.35});o3.observe(hb);}}
+var hb=document.getElementById('hub');if(hb){var go=function(){hb.classList.add('go');setTimeout(function(){hb.classList.add('settled');},1100);};if(!mo||!('IntersectionObserver' in window)){hb.classList.add('go','settled');}else{var o3=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o3.disconnect();}},{threshold:.15});o3.observe(hb);}}
 var tm=document.querySelector('.term');if(tm){if(!mo||!('IntersectionObserver' in window)){tm.classList.add('seen');}else{var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting){tm.classList.add('seen');o2.disconnect();}},{threshold:.8});o2.observe(tm);}}
 function fade(el,from){if(mo&&el.animate)el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.25,1,.5,1)'});}
 var bs=document.querySelectorAll('.filters button');bs.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');
