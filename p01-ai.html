@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>흩어진 고객 데이터로 온보딩 전략의 근거를 만들다 | 박지영 포트폴리오</title>
-<meta name="description" content="세 부서에 나뉘어 있던 약 1만 명의 세무사 데이터를 하나의 흐름으로 연결했습니다. 제휴 후 3개월 안에 의뢰가 집중된다는 사실을 찾았고, 이 분석이 사업계획과 전사 온보딩 프로그램의 근거가 됐습니다.">
+<meta name="description" content="세 부서에 나뉘어 있던 약 1만 명의 세무사 데이터를 하나로 이어, 제휴 후 3개월 안에 의뢰가 집중된다는 사실을 찾았습니다. 이 분석은 전사 온보딩 프로그램의 근거가 됐습니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="흩어진 고객 데이터로 온보딩 전략의 근거를 만들다 | 박지영 포트폴리오">
-<meta property="og:description" content="세 부서에 나뉘어 있던 약 1만 명의 세무사 데이터를 하나의 흐름으로 연결했습니다. 제휴 후 3개월 안에 의뢰가 집중된다는 사실을 찾았고, 이 분석이 사업계획과 전사 온보딩 프로그램의 근거가 됐습니다.">
+<meta property="og:description" content="세 부서에 나뉘어 있던 약 1만 명의 세무사 데이터를 하나로 이어, 제휴 후 3개월 안에 의뢰가 집중된다는 사실을 찾았습니다. 이 분석은 전사 온보딩 프로그램의 근거가 됐습니다.">
 <meta property="og:image" content="https://wldud1355-lab.github.io/portfolio/images/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/Paperlogy-6SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Paperlogy-6SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('anim');</script>
-<style>@font-face{font-family:P;font-weight:400;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:500;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:600;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:700;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2');font-display:swap}
+<style>@font-face{font-family:P;font-weight:400;src:url('Paperlogy-4Regular.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:500;src:url('Paperlogy-5Medium.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:600;src:url('Paperlogy-6SemiBold.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:700;src:url('Paperlogy-7Bold.woff2') format('woff2');font-display:swap}
 :root{--ink:#191F28;--text:#4E5968;--mute:#8B95A1;--line:#E5E8EB;--bg:#F2F4F6;--acc:#E0652B;--acc-t:#FDEEE6}
 *{box-sizing:border-box}body{margin:0;font-family:P,sans-serif;color:var(--text);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
@@ -273,34 +273,101 @@ details.ap a{text-decoration:underline;text-decoration-color:var(--line);text-un
 </style>
 </head>
 <body>
-<div class="c-data"><header class="hd"><div class="w"><a href="index.html"><b>박지영</b></a>
+<style>
+.a2{max-width:1000px;margin:0 auto;padding:64px 40px 0}
+.a2 .crumb{font-size:14px;font-weight:600;color:var(--mute)}.a2 .crumb a:hover{color:var(--acc)}
+.a2 .crumb span{color:var(--c)}
+.a2 h1{margin:14px 0 16px;font-size:44px;font-weight:600;line-height:1.25;letter-spacing:-.035em;color:var(--ink)}
+.a2 .lede{margin:0;font-size:19px;line-height:1.7;font-weight:500;max-width:760px}
+.a2 .meta2{display:flex;flex-wrap:wrap;gap:6px 28px;margin:26px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
+.a2 .meta2 b{color:var(--ink);font-weight:600;margin-right:8px}
+/* 요약 띠 */
+.band{display:grid;grid-template-columns:1fr 1fr 1fr;margin:44px 0 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.band>div{padding:24px 28px 26px 0;position:relative}
+.band>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.band small{display:block;font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:10px}
+.band .res small{color:var(--c)}
+.band p{margin:0;font-size:16.5px;line-height:1.6;font-weight:500;color:var(--ink)}
+.band .res b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;color:var(--c);line-height:1.1;margin-bottom:6px}
+.band .res p{font-size:15px;color:var(--text)}
+/* 본문 */
+.sx{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:44px 0;border-bottom:1px solid var(--line)}
+.sx:last-child{border-bottom:0}
+.sx>h2{margin:0;font-size:17px;font-weight:600;color:var(--ink);position:sticky;top:88px;align-self:start;letter-spacing:-.02em}
+.sx>h2 i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.sx .lead2{margin:0 0 18px;font-size:21px;font-weight:600;line-height:1.5;color:var(--ink);letter-spacing:-.02em}
+.pts{margin:0;padding:0;list-style:none}
+.pts li{position:relative;padding:0 0 0 18px;margin:0 0 12px;font-size:17px;line-height:1.7;font-weight:500}
+.pts li::before{content:'';position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.pts li:last-child{margin-bottom:0}
+.acts2{display:grid;gap:0}
+.act{display:grid;grid-template-columns:1fr;gap:6px;padding:20px 0;border-top:1px solid var(--line)}
+.act:first-child{border-top:0;padding-top:0}
+.act h3{margin:0;font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.act p{margin:0;font-size:16.5px;line-height:1.7;font-weight:500}
+.act.wimg{grid-template-columns:1fr 240px;gap:28px;align-items:start}
+.act.wimg .tx2{display:grid;gap:6px;align-content:start}
+.shot{margin:0}.shot button{display:block;width:100%;border:0;padding:12px;background:var(--bg);border-radius:14px;cursor:zoom-in;font:inherit}
+.shot img{width:100%;max-height:300px;object-fit:contain;border-radius:6px}
+.shot figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.cmp>div{padding:20px 24px 4px 0}
+.cmp>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.cmp b{display:block;font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--c)}
+.pn{max-width:1000px}
+.cmp b s{text-decoration:none;color:var(--mute);font-weight:500}
+.cmp span{display:block;margin-top:10px;font-size:15px;line-height:1.55;color:var(--text);font-weight:500}
+.flw{margin:0 0 28px;display:grid;gap:10px}
+.fr2{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px}
+.fr2>b{font-size:14px;font-weight:600;color:var(--mute)}.fr2.new>b{color:var(--c)}
+.fr2 ol{display:flex;margin:0;padding:0;list-style:none;align-items:stretch}
+.fr2 li{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:15px;font-weight:600;color:var(--text);padding:12px 8px;border:1px solid var(--line);border-radius:10px;position:relative;margin-right:26px;line-height:1.35}
+.fr2 li:last-child{margin-right:0}
+.fr2 li:not(:last-child)::after{content:'→';position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:500}
+.fr2 li:has(em){border-color:var(--c);color:var(--ink)}
+.fr2 li em{display:block;font-style:normal;font-size:12.5px;color:var(--c);margin-top:3px}
+.fr2.new li:has(em){background:var(--c);color:#fff}.fr2.new li:has(em) em{color:#fff}
+.note{margin:22px 0 0;font-size:16px;line-height:1.7;font-weight:500}
+.lrn{margin:0;font-size:17.5px;line-height:1.75;font-weight:500;color:var(--ink)}
+@media(max-width:720px){
+ .a2{padding:40px 20px 0}.a2 h1{font-size:29px}.a2 .lede{font-size:16.5px}
+ .a2 .meta2{flex-direction:column;gap:4px}
+ .band{grid-template-columns:1fr}.band>div,.band>div+div{padding:18px 0;border-left:0}
+ .band>div+div{border-top:1px solid var(--line)}.band .res b{font-size:30px}
+ .sx{grid-template-columns:1fr;gap:16px;padding:32px 0}.sx>h2{position:static}
+ .sx .lead2{font-size:18.5px}.pts li{font-size:16px}
+ .act.wimg{grid-template-columns:1fr;gap:14px}.act p{font-size:15.5px}
+ .cmp{grid-template-columns:1fr}.cmp>div,.cmp>div+div{padding:18px 0;border-left:0}.cmp>div+div{border-top:1px solid var(--line)}
+ .cmp b{font-size:32px}
+ .fr2{grid-template-columns:1fr;gap:6px}.fr2 li{font-size:13.5px;padding:10px 4px;margin-right:20px}.fr2 li:not(:last-child)::after{right:-16px}
+}
+
+.cmp.n3{grid-template-columns:repeat(3,1fr)}.cmp.n3 b{font-size:34px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}
+.shots.n4{grid-template-columns:repeat(4,1fr)}
+.shots .shot img{max-height:260px}
+.ba2 figcaption{font-weight:600}.ba2 .shot:last-child figcaption{color:var(--c)}
+.pills2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pills2 span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.ext p{margin:0 0 12px;font-size:16.5px;line-height:1.7;font-weight:500}
+.ext .vids{margin-top:0}
+.ext details.ap{margin-top:0}
+@media(max-width:720px){.cmp.n3{grid-template-columns:1fr}.shots.n4{grid-template-columns:1fr 1fr}.shots .shot img{max-height:220px}}
+</style><div class="c-data"><header class="hd"><div class="w"><a href="index.html"><b>박지영</b></a>
 <nav aria-label="주요 메뉴"><a href="index.html#career">경력</a><a href="index.html#skills">역량</a><a href="index.html#projects">프로젝트</a><a href="index.html#design">디자인</a></nav>
 <a class="cta" href="index.html#contact">연락하기</a></div></header>
 
-<main><article><div class="art">
-<a class="back" href="index.html#projects">프로젝트 목록</a>
-<div class="crumb">프로젝트 · <span style="color:var(--c)">데이터</span></div>
+<main><article class="a2">
+<div class="crumb"><a href="index.html#projects">프로젝트</a> · <span>데이터</span></div>
 <h1>흩어진 고객 데이터로 온보딩 전략의 근거를 만들다</h1>
-<p class="lede">세 부서에 나뉘어 있던 약 1만 명의 세무사 데이터를 하나의 흐름으로 연결했습니다. 제휴 후 3개월 안에 의뢰가 집중된다는 사실을 찾았고, 이 분석이 사업계획과 전사 온보딩 프로그램의 근거가 됐습니다.</p>
-<div class="byline"><div class="av"><img src="images/97f720cc9a134eaa2973a10f023174de.png" alt=""></div><div><b>박지영 · 데이터 통합, 분석, 대표 보고</b><span>㈜월드클래스금융 · 2025–2026 · Apps Script로 직접 구현</span></div></div>
+<p class="lede">세 부서에 나뉘어 있던 약 1만 명의 세무사 데이터를 하나로 이어, 제휴 후 3개월 안에 의뢰가 집중된다는 사실을 찾았습니다. 이 분석은 전사 온보딩 프로그램의 근거가 됐습니다.</p>
+<ul class="meta2"><li><b>회사</b>㈜월드클래스금융</li><li><b>기간</b>2025–2026</li><li><b>역할</b>데이터 통합, 분석, 대표 보고</li><li><b>도구</b>Google Sheets, Apps Script</li></ul>
+<div class="band" aria-label="요약">
+<div><small>문제</small><p>의뢰·세미나·파트너 세션 데이터가 부서마다 따로 있어, 고객 흐름을 볼 수 없었습니다.</p></div>
+<div><small>해결</small><p>부서별 원본을 직접 정리해 세미나 신청부터 첫 의뢰까지 한 흐름으로 잇고, 7단계 세그먼트를 만들었습니다.</p></div>
+<div class="res"><small>성과</small><b>3개월</b><p>제휴 후 의뢰가 집중되는 기간을 찾아 온보딩에 반영</p></div>
 </div>
-<div class="cover"><button type="button" class="th" data-zoom="images/71292d89573d4fbb35f3f5b92faf2a8d.png" aria-label="대표 이미지 크게 보기"><img src="images/71292d89573d4fbb35f3f5b92faf2a8d.png" alt=""></button></div>
-<div class="art" style="padding-top:0">
-<div class="tldr"><h4>한눈에 보기</h4><div class="ks"><div><b>약 1만 명</b><span>연결한 세무사 데이터</span></div><div><b>7단계</b><span>고객 세그먼트</span></div><div><b>3개월</b><span>제휴 후 의뢰가 몰리는 기간</span></div></div></div>
-<div class="body">
-<h2>기존 방식: 데이터가 부서마다 따로 있었습니다</h2>
-<p>의뢰는 관제팀, 세미나는 마케팅팀, 파트너 세션은 협력센터가 따로 관리했습니다. 한 세무사가 세미나에서 제휴를 거쳐 첫 의뢰까지 어떻게 오는지 볼 수 있는 자료가 없었습니다.</p>
-<h2>실행</h2>
-<ul>
-<li><b>원본 정리와 연결.</b> 부서별로 받은 정리되지 않은 원본을 직접 다듬고, 세미나 신청부터 제휴, 첫 의뢰까지 한 흐름으로 이었습니다.</li>
-<li><b>7단계 세그먼트.</b> 의뢰 건수와 성사 여부 등을 기준으로 세무사를 7단계로 나누고, 제휴 연차와 겹쳐 볼 수 있게 했습니다.</li>
-<li><b>대표 보고용 대시보드.</b> 흐름과 세그먼트를 한 화면에서 볼 수 있게 만들었습니다.</li>
-</ul>
-<div class="figs"><figure><button type="button" class="im" data-zoom="images/71292d89573d4fbb35f3f5b92faf2a8d.png" aria-label="대시보드 개요: 여정 퍼널, 월별 신규 의뢰, 제휴 추이 크게 보기"><img src="images/71292d89573d4fbb35f3f5b92faf2a8d.png" alt="대시보드 개요: 여정 퍼널, 월별 신규 의뢰, 제휴 추이" loading="lazy"></button><figcaption>대시보드 개요: 여정 퍼널, 월별 신규 의뢰, 제휴 추이</figcaption></figure><figure><button type="button" class="im" data-zoom="images/a0f3f0124ef8276e7a6edf3390070c8a.png" aria-label="제휴 연차별 의뢰 코호트 분석 크게 보기"><img src="images/a0f3f0124ef8276e7a6edf3390070c8a.png" alt="제휴 연차별 의뢰 코호트 분석" loading="lazy"></button><figcaption>제휴 연차별 의뢰 코호트 분석</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8fe6273144f9e356b58a53c673dc6949.png" aria-label="세미나 성과 요약과 효율 순위 크게 보기"><img src="images/8fe6273144f9e356b58a53c673dc6949.png" alt="세미나 성과 요약과 효율 순위" loading="lazy"></button><figcaption>세미나 성과 요약과 효율 순위</figcaption></figure><figure><button type="button" class="im" data-zoom="images/5fdbf8eb67aeb0429b6b1fda2eaea0bc.png" aria-label="가치 등급과 제휴 연차로 본 세그먼트 크게 보기"><img src="images/5fdbf8eb67aeb0429b6b1fda2eaea0bc.png" alt="가치 등급과 제휴 연차로 본 세그먼트" loading="lazy"></button><figcaption>가치 등급과 제휴 연차로 본 세그먼트</figcaption></figure></div>
-<h2>성과</h2>
-<p>제휴 후 1년 안에 나온 의뢰의 약 절반이 첫 3개월에 몰려 있었습니다. 관계를 다져야 할 시점이 제휴 직후라는 뜻이었습니다. 사업계획 회의에서 "의미 있는 데이터"라는 평가를 받았고, 세그먼트는 3·4분기 사업계획에, 3개월 분석은 전사 온보딩 프로그램 '데이원' 기획의 근거로 쓰였습니다(운영은 경쟁력강화팀).</p>
-<div class="next"><h2>다음에는</h2><p>이 작업은 거의 혼자 진행해, 결과물을 다른 사람이 이어받기 어려웠습니다. 이후 세미나 리드 대시보드는 처음부터 영업팀장과 기준을 함께 정해 만들었습니다.</p></div></div>
-</div></article><nav class="pn" aria-label="다른 프로젝트"><a href="p08-staracademy.html"><small>이전 프로젝트</small><b>세무사 교육 플랫폼을 열고, 콘텐츠를 직접 만들다</b></a><a class="nx" href="p09-calendar365.html"><small>다음 프로젝트</small><b>맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다</b></a></nav></main><section class="ct" id="contact"><div class="w">
+<section class="sx"><h2><i>01</i>문제</h2><ul class="pts"><li>의뢰는 관제팀, 세미나는 마케팅팀, 파트너 세션은 협력센터가 따로 관리했습니다.</li><li>한 세무사가 세미나에서 제휴를 거쳐 첫 의뢰까지 어떻게 오는지 볼 자료가 없었습니다.</li></ul></section><section class="sx"><h2><i>02</i>인사이트</h2><div><p class="lead2">고객을 언제 관리해야 하는지 알려면, 부서별 데이터를 고객 한 명의 흐름으로 이어야 했습니다.</p></div></section><section class="sx"><h2><i>03</i>해결</h2><div><div class="flw" aria-label="기존과 개선 흐름 비교"><div class="fr2"><b>기존</b><ol><li>관제팀 의뢰</li><li>마케팅팀 세미나</li><li>협력센터 세션</li></ol></div><div class="fr2 new"><b>개선</b><ol><li>세미나 신청</li><li>제휴</li><li>첫 의뢰<em>한 흐름으로 연결</em></li></ol></div></div><div class="acts2"><div class="act"><h3>원본 정리와 연결</h3><p>부서별로 받은 정리되지 않은 원본을 직접 다듬고, 세미나 신청부터 제휴, 첫 의뢰까지 이었습니다.</p></div><div class="act"><h3>7단계 세그먼트</h3><p>의뢰 건수와 성사 여부 등을 기준으로 세무사를 7단계로 나누고, 제휴 연차와 겹쳐 볼 수 있게 했습니다.</p><div class="shots"><figure class="shot"><button type="button" data-zoom="images/5fdbf8eb67aeb0429b6b1fda2eaea0bc.png" aria-label="가치 등급과 제휴 연차로 본 세그먼트 크게 보기"><img src="images/5fdbf8eb67aeb0429b6b1fda2eaea0bc.png" alt="가치 등급과 제휴 연차로 본 세그먼트" loading="lazy"></button><figcaption>가치 등급과 제휴 연차로 본 세그먼트</figcaption></figure><figure class="shot"><button type="button" data-zoom="images/a0f3f0124ef8276e7a6edf3390070c8a.png" aria-label="제휴 연차별 의뢰 코호트 분석 크게 보기"><img src="images/a0f3f0124ef8276e7a6edf3390070c8a.png" alt="제휴 연차별 의뢰 코호트 분석" loading="lazy"></button><figcaption>제휴 연차별 의뢰 코호트 분석</figcaption></figure></div></div><div class="act"><h3>대표 보고용 대시보드</h3><p>고객 흐름과 세그먼트를 한 화면에서 볼 수 있게 만들었습니다.</p><div class="shots"><figure class="shot"><button type="button" data-zoom="images/71292d89573d4fbb35f3f5b92faf2a8d.png" aria-label="대시보드 개요: 여정 퍼널, 월별 신규 의뢰, 제휴 추이 크게 보기"><img src="images/71292d89573d4fbb35f3f5b92faf2a8d.png" alt="대시보드 개요: 여정 퍼널, 월별 신규 의뢰, 제휴 추이" loading="lazy"></button><figcaption>대시보드 개요: 여정 퍼널, 월별 신규 의뢰, 제휴 추이</figcaption></figure><figure class="shot"><button type="button" data-zoom="images/8fe6273144f9e356b58a53c673dc6949.png" aria-label="세미나 성과 요약과 효율 순위 크게 보기"><img src="images/8fe6273144f9e356b58a53c673dc6949.png" alt="세미나 성과 요약과 효율 순위" loading="lazy"></button><figcaption>세미나 성과 요약과 효율 순위</figcaption></figure></div></div></div></div></section><section class="sx"><h2><i>04</i>성과</h2><div><div class="cmp n3"><div><b>약 1만 명</b><span>연결한 세무사 데이터</span></div><div><b>약 50%</b><span>제휴 후 1년 안 의뢰 중<br>첫 3개월에 나온 비중</span></div><div><b>7단계</b><span>고객 세그먼트</span></div></div><p class="note">사업계획 회의에서 "의미 있는 데이터"라는 평가를 받았습니다. 세그먼트는 3·4분기 사업계획에, 3개월 분석은 전사 온보딩 프로그램 '데이원' 기획의 근거로 쓰였습니다(운영은 경쟁력강화팀).</p></div></section><section class="sx"><h2><i>05</i>이후 적용</h2><p class="lrn">관계를 다져야 할 시점은 제휴 직후입니다. 이후 세미나 리드 대시보드는 처음부터 영업팀장과 기준을 함께 정해 만들었습니다.</p></section>
+</article><nav class="pn" aria-label="다른 프로젝트"><a href="p08-staracademy.html"><small>이전 프로젝트</small><b>세무사 교육 플랫폼을 열고, 콘텐츠를 직접 만들다</b></a><a class="nx" href="p09-calendar365.html"><small>다음 프로젝트</small><b>맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다</b></a></nav></main><section class="ct" id="contact"><div class="w">
 <small>연락</small><h2>함께 일할 기회를 기다리고 있습니다.</h2>
 <div class="lk"><a href="mailto:wldud1355@naver.com">wldud1355@naver.com</a><a href="tel:01092061355">010-9206-1355</a></div>
 </div></section>

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다 | 박지영 포트폴리오</title>
-<meta name="description" content="사무소마다 다른 시안을 건별로 확인받아야 하는 맞춤 달력 주문을, 고객이 직접 시안을 보고 수정을 요청하는 웹 페이지로 바꿨습니다. 디자이너 1명으로 전체 주문을 일정 안에 처리했습니다.">
+<meta name="description" content="사무소마다 다른 시안을 건별로 확인받던 방식을, 고객이 직접 보고 수정을 요청하는 웹 페이지로 바꿔 디자이너 1명으로 전체 주문을 처리했습니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다 | 박지영 포트폴리오">
-<meta property="og:description" content="사무소마다 다른 시안을 건별로 확인받아야 하는 맞춤 달력 주문을, 고객이 직접 시안을 보고 수정을 요청하는 웹 페이지로 바꿨습니다. 디자이너 1명으로 전체 주문을 일정 안에 처리했습니다.">
+<meta property="og:description" content="사무소마다 다른 시안을 건별로 확인받던 방식을, 고객이 직접 보고 수정을 요청하는 웹 페이지로 바꿔 디자이너 1명으로 전체 주문을 처리했습니다.">
 <meta property="og:image" content="https://wldud1355-lab.github.io/portfolio/images/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/Paperlogy-6SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Paperlogy-6SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('anim');</script>
-<style>@font-face{font-family:P;font-weight:400;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:500;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:600;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:700;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2');font-display:swap}
+<style>@font-face{font-family:P;font-weight:400;src:url('Paperlogy-4Regular.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:500;src:url('Paperlogy-5Medium.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:600;src:url('Paperlogy-6SemiBold.woff2') format('woff2');font-display:swap}@font-face{font-family:P;font-weight:700;src:url('Paperlogy-7Bold.woff2') format('woff2');font-display:swap}
 :root{--ink:#191F28;--text:#4E5968;--mute:#8B95A1;--line:#E5E8EB;--bg:#F2F4F6;--acc:#E0652B;--acc-t:#FDEEE6}
 *{box-sizing:border-box}body{margin:0;font-family:P,sans-serif;color:var(--text);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
@@ -273,34 +273,101 @@ details.ap a{text-decoration:underline;text-decoration-color:var(--line);text-un
 </style>
 </head>
 <body>
-<div class="c-data"><header class="hd"><div class="w"><a href="index.html"><b>박지영</b></a>
+<style>
+.a2{max-width:1000px;margin:0 auto;padding:64px 40px 0}
+.a2 .crumb{font-size:14px;font-weight:600;color:var(--mute)}.a2 .crumb a:hover{color:var(--acc)}
+.a2 .crumb span{color:var(--c)}
+.a2 h1{margin:14px 0 16px;font-size:44px;font-weight:600;line-height:1.25;letter-spacing:-.035em;color:var(--ink)}
+.a2 .lede{margin:0;font-size:19px;line-height:1.7;font-weight:500;max-width:760px}
+.a2 .meta2{display:flex;flex-wrap:wrap;gap:6px 28px;margin:26px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
+.a2 .meta2 b{color:var(--ink);font-weight:600;margin-right:8px}
+/* 요약 띠 */
+.band{display:grid;grid-template-columns:1fr 1fr 1fr;margin:44px 0 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.band>div{padding:24px 28px 26px 0;position:relative}
+.band>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.band small{display:block;font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:10px}
+.band .res small{color:var(--c)}
+.band p{margin:0;font-size:16.5px;line-height:1.6;font-weight:500;color:var(--ink)}
+.band .res b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;color:var(--c);line-height:1.1;margin-bottom:6px}
+.band .res p{font-size:15px;color:var(--text)}
+/* 본문 */
+.sx{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:44px 0;border-bottom:1px solid var(--line)}
+.sx:last-child{border-bottom:0}
+.sx>h2{margin:0;font-size:17px;font-weight:600;color:var(--ink);position:sticky;top:88px;align-self:start;letter-spacing:-.02em}
+.sx>h2 i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.sx .lead2{margin:0 0 18px;font-size:21px;font-weight:600;line-height:1.5;color:var(--ink);letter-spacing:-.02em}
+.pts{margin:0;padding:0;list-style:none}
+.pts li{position:relative;padding:0 0 0 18px;margin:0 0 12px;font-size:17px;line-height:1.7;font-weight:500}
+.pts li::before{content:'';position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.pts li:last-child{margin-bottom:0}
+.acts2{display:grid;gap:0}
+.act{display:grid;grid-template-columns:1fr;gap:6px;padding:20px 0;border-top:1px solid var(--line)}
+.act:first-child{border-top:0;padding-top:0}
+.act h3{margin:0;font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.act p{margin:0;font-size:16.5px;line-height:1.7;font-weight:500}
+.act.wimg{grid-template-columns:1fr 240px;gap:28px;align-items:start}
+.act.wimg .tx2{display:grid;gap:6px;align-content:start}
+.shot{margin:0}.shot button{display:block;width:100%;border:0;padding:12px;background:var(--bg);border-radius:14px;cursor:zoom-in;font:inherit}
+.shot img{width:100%;max-height:300px;object-fit:contain;border-radius:6px}
+.shot figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.cmp>div{padding:20px 24px 4px 0}
+.cmp>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.cmp b{display:block;font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--c)}
+.pn{max-width:1000px}
+.cmp b s{text-decoration:none;color:var(--mute);font-weight:500}
+.cmp span{display:block;margin-top:10px;font-size:15px;line-height:1.55;color:var(--text);font-weight:500}
+.flw{margin:0 0 28px;display:grid;gap:10px}
+.fr2{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px}
+.fr2>b{font-size:14px;font-weight:600;color:var(--mute)}.fr2.new>b{color:var(--c)}
+.fr2 ol{display:flex;margin:0;padding:0;list-style:none;align-items:stretch}
+.fr2 li{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:15px;font-weight:600;color:var(--text);padding:12px 8px;border:1px solid var(--line);border-radius:10px;position:relative;margin-right:26px;line-height:1.35}
+.fr2 li:last-child{margin-right:0}
+.fr2 li:not(:last-child)::after{content:'→';position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:500}
+.fr2 li:has(em){border-color:var(--c);color:var(--ink)}
+.fr2 li em{display:block;font-style:normal;font-size:12.5px;color:var(--c);margin-top:3px}
+.fr2.new li:has(em){background:var(--c);color:#fff}.fr2.new li:has(em) em{color:#fff}
+.note{margin:22px 0 0;font-size:16px;line-height:1.7;font-weight:500}
+.lrn{margin:0;font-size:17.5px;line-height:1.75;font-weight:500;color:var(--ink)}
+@media(max-width:720px){
+ .a2{padding:40px 20px 0}.a2 h1{font-size:29px}.a2 .lede{font-size:16.5px}
+ .a2 .meta2{flex-direction:column;gap:4px}
+ .band{grid-template-columns:1fr}.band>div,.band>div+div{padding:18px 0;border-left:0}
+ .band>div+div{border-top:1px solid var(--line)}.band .res b{font-size:30px}
+ .sx{grid-template-columns:1fr;gap:16px;padding:32px 0}.sx>h2{position:static}
+ .sx .lead2{font-size:18.5px}.pts li{font-size:16px}
+ .act.wimg{grid-template-columns:1fr;gap:14px}.act p{font-size:15.5px}
+ .cmp{grid-template-columns:1fr}.cmp>div,.cmp>div+div{padding:18px 0;border-left:0}.cmp>div+div{border-top:1px solid var(--line)}
+ .cmp b{font-size:32px}
+ .fr2{grid-template-columns:1fr;gap:6px}.fr2 li{font-size:13.5px;padding:10px 4px;margin-right:20px}.fr2 li:not(:last-child)::after{right:-16px}
+}
+
+.cmp.n3{grid-template-columns:repeat(3,1fr)}.cmp.n3 b{font-size:34px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}
+.shots.n4{grid-template-columns:repeat(4,1fr)}
+.shots .shot img{max-height:260px}
+.ba2 figcaption{font-weight:600}.ba2 .shot:last-child figcaption{color:var(--c)}
+.pills2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pills2 span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.ext p{margin:0 0 12px;font-size:16.5px;line-height:1.7;font-weight:500}
+.ext .vids{margin-top:0}
+.ext details.ap{margin-top:0}
+@media(max-width:720px){.cmp.n3{grid-template-columns:1fr}.shots.n4{grid-template-columns:1fr 1fr}.shots .shot img{max-height:220px}}
+</style><div class="c-data"><header class="hd"><div class="w"><a href="index.html"><b>박지영</b></a>
 <nav aria-label="주요 메뉴"><a href="index.html#career">경력</a><a href="index.html#skills">역량</a><a href="index.html#projects">프로젝트</a><a href="index.html#design">디자인</a></nav>
 <a class="cta" href="index.html#contact">연락하기</a></div></header>
 
-<main><article><div class="art">
-<a class="back" href="index.html#projects">프로젝트 목록</a>
-<div class="crumb">프로젝트 · <span style="color:var(--c)">자동화</span></div>
+<main><article class="a2">
+<div class="crumb"><a href="index.html#projects">프로젝트</a> · <span>자동화</span></div>
 <h1>맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다</h1>
-<p class="lede">사무소마다 다른 시안을 건별로 확인받아야 하는 맞춤 달력 주문을, 고객이 직접 시안을 보고 수정을 요청하는 웹 페이지로 바꿨습니다. 디자이너 1명으로 전체 주문을 일정 안에 처리했습니다.</p>
-<div class="byline"><div class="av"><img src="images/97f720cc9a134eaa2973a10f023174de.png" alt=""></div><div><b>박지영 · 기획·운영 총괄, 자동화 도구 제작</b><span>㈜월드클래스금융 · 2027 비즈니스 캘린더 · 디자인 작업은 디자이너 1명</span></div></div>
+<p class="lede">사무소마다 다른 시안을 건별로 확인받던 방식을, 고객이 직접 보고 수정을 요청하는 웹 페이지로 바꿔 디자이너 1명으로 전체 주문을 처리했습니다.</p>
+<ul class="meta2"><li><b>회사</b>㈜월드클래스금융</li><li><b>기간</b>2026</li><li><b>역할</b>기획·운영 총괄, 자동화 도구 제작</li><li><b>협업</b>디자인 작업은 디자이너 1명</li></ul>
+<div class="band" aria-label="요약">
+<div><small>문제</small><p>사무소마다 다른 시안을 하나씩 보내고 회신을 기다려야 했는데, 일할 사람은 디자이너 1명과 저뿐이었습니다.</p></div>
+<div><small>해결</small><p>시안을 일괄 제작하고, 고객이 직접 시안을 확인하고 수정을 요청하는 페이지를 만들었습니다.</p></div>
+<div class="res"><small>성과</small><b>0명</b><p>추가 인력 없이 전체 맞춤 주문 처리</p></div>
 </div>
-<div class="cover"><button type="button" class="th" data-zoom="images/3c1af277abdbb8f3b8609d9cfb00bf47.png" aria-label="대표 이미지 크게 보기"><img src="images/3c1af277abdbb8f3b8609d9cfb00bf47.png" alt=""></button></div>
-<div class="art" style="padding-top:0">
-<div class="tldr"><h4>한눈에 보기</h4><div class="ks"><div><b>디자이너 1명</b><span>맞춤 시안 전체 담당</span></div><div><b>추가 인력 0명</b><span>전체 주문 처리</span></div><div><b>9월 → 10월</b><span>신청부터 순차 배송까지</span></div></div></div>
-<div class="body">
-<h2>기존 방식: 시안을 하나씩 보내고 기다렸습니다</h2>
-<p>세무사에게 연말 달력은 1년 내내 거래처 대표의 책상 위에서 사무소를 알리는 관계 관리 도구입니다. 사무소마다 이름과 연락처, 로고를 넣은 시안을 따로 만들어 확인받아야 했는데, 이 일을 할 사람은 디자이너 한 명과 저뿐이었습니다.</p>
-<h2>실행: 사람을 늘리는 대신 일하는 순서를 바꿨습니다</h2>
-<ul>
-<li><b>인디자인 매크로로 일괄 제작.</b> 주문 정보가 시안에 한 번에 들어가게 하고, 파일명에 주문별 키값을 붙여 섞이지 않게 했습니다.</li>
-<li><b>고객용 시안 확인 페이지.</b> 연락처만 넣으면 자기 시안을 열어 보고 진행, 수정 요청, 로고 등록까지 직접 하도록 만들었습니다.</li>
-<li><b>수정 요청 자동 기록.</b> 요청이 구글시트에 1·2·3차로 쌓여, 디자이너는 실제로 고칠 건에만 집중했습니다. 회신이 늦은 건은 개별 연락으로 확인해 인쇄 마감을 지켰습니다.</li>
-</ul>
-<div class="figs"><figure><button type="button" class="im" data-zoom="images/4be5f8d187c3f878f80ec560210e5068.png" aria-label="시안 확인 페이지의 연락처 입력 화면 크게 보기"><img src="images/4be5f8d187c3f878f80ec560210e5068.png" alt="시안 확인 페이지의 연락처 입력 화면" loading="lazy"></button><figcaption>시안 확인 페이지의 연락처 입력 화면</figcaption></figure><figure><button type="button" class="im" data-zoom="images/335b4178def2b8dc878e1df048bcbeba.png" aria-label="개별 시안 확인과 수정 요청 화면 크게 보기"><img src="images/335b4178def2b8dc878e1df048bcbeba.png" alt="개별 시안 확인과 수정 요청 화면" loading="lazy"></button><figcaption>개별 시안 확인과 수정 요청 화면</figcaption></figure><figure><button type="button" class="im" data-zoom="images/1854c8c9f440f229f7585c35177a7300.png" aria-label="캘린더 상세페이지 크게 보기"><img src="images/1854c8c9f440f229f7585c35177a7300.png" alt="캘린더 상세페이지" loading="lazy"></button><figcaption>캘린더 상세페이지</figcaption></figure></div>
-<h2>성과</h2>
-<p>사람을 더 쓰지 않고 맞춤 주문을 모두 처리했고, 기존 세무사회 달력보다 디자인도 가격도 낫다는 반응을 받았습니다.</p>
-<div class="next"><h2>다음에는</h2><p>배송 단계에서 일부 누락과 오배송이 생겨 고객 안내와 후속 처리를 맡았습니다. 시안 단계만큼 출고 단계를 설계하지 못한 것이 다음 과제입니다. 신청할 때 시안 미리보기와 선호 연락 채널을 함께 받아 확인 지연도 줄이겠습니다.</p></div></div>
-</div></article><nav class="pn" aria-label="다른 프로젝트"><a href="p01-ai.html"><small>이전 프로젝트</small><b>흩어진 고객 데이터로 온보딩 전략의 근거를 만들다</b></a><a class="nx" href="p11-graphicdesign.html"><small>다음</small><b>직접 만들기 위해 배운 디자인</b></a></nav></main><section class="ct" id="contact"><div class="w">
+<section class="sx"><h2><i>01</i>문제</h2><ul class="pts"><li>세무사에게 연말 달력은 거래처 대표의 책상 위에서 1년 내내 사무소를 알리는 관계 관리 도구입니다.</li><li>사무소마다 이름, 연락처, 로고를 넣은 시안을 따로 만들어 확인받아야 했습니다.</li></ul></section><section class="sx"><h2><i>02</i>인사이트</h2><div><p class="lead2">사람을 늘리는 대신 일하는 순서를 바꿨습니다. 확인은 고객이 직접 하고, 디자이너는 고칠 건에만 집중하게 했습니다.</p></div></section><section class="sx"><h2><i>03</i>해결</h2><div><div class="flw" aria-label="기존과 개선 흐름 비교"><div class="fr2"><b>기존</b><ol><li>시안 제작</li><li>건별 발송</li><li>회신 대기</li></ol></div><div class="fr2 new"><b>개선</b><ol><li>일괄 제작</li><li>고객 직접 확인<em>수정 요청 자동 기록</em></li><li>수정 건만 작업</li></ol></div></div><div class="acts2"><div class="act"><h3>인디자인 매크로로 일괄 제작</h3><p>주문 정보가 시안에 한 번에 들어가게 하고, 파일명에 주문별 키값을 붙여 섞이지 않게 했습니다.</p></div><div class="act"><h3>고객용 시안 확인 페이지</h3><p>연락처만 넣으면 자기 시안을 열어 보고 진행, 수정 요청, 로고 등록까지 직접 하도록 만들었습니다.</p><div class="shots"><figure class="shot"><button type="button" data-zoom="images/4be5f8d187c3f878f80ec560210e5068.png" aria-label="연락처 입력 화면 크게 보기"><img src="images/4be5f8d187c3f878f80ec560210e5068.png" alt="연락처 입력 화면" loading="lazy"></button><figcaption>연락처 입력 화면</figcaption></figure><figure class="shot"><button type="button" data-zoom="images/335b4178def2b8dc878e1df048bcbeba.png" aria-label="개별 시안 확인과 수정 요청 화면 크게 보기"><img src="images/335b4178def2b8dc878e1df048bcbeba.png" alt="개별 시안 확인과 수정 요청 화면" loading="lazy"></button><figcaption>개별 시안 확인과 수정 요청 화면</figcaption></figure></div></div><div class="act"><h3>수정 요청 자동 기록</h3><p>요청이 구글시트에 1·2·3차로 쌓이게 했습니다. 회신이 늦은 건은 개별 연락으로 확인해 인쇄 마감을 지켰습니다.</p></div></div></div></section><section class="sx"><h2><i>04</i>성과</h2><div><div class="cmp"><div><b>0명</b><span>추가 인력 없이<br>전체 맞춤 주문 처리</span></div><div><b>1명</b><span>디자이너 1명으로<br>맞춤 시안 전체 담당</span></div></div><p class="note">기존 세무사회 달력보다 디자인도 가격도 낫다는 반응을 받았습니다.</p></div></section><section class="sx"><h2><i>05</i>작업물</h2><div class="ext"><div class="shots" style="grid-template-columns:1fr"><figure class="shot"><button type="button" data-zoom="images/3c1af277abdbb8f3b8609d9cfb00bf47.png" aria-label="2027 비즈니스 캘린더 목업 크게 보기"><img src="images/3c1af277abdbb8f3b8609d9cfb00bf47.png" alt="2027 비즈니스 캘린더 목업" loading="lazy"></button><figcaption>2027 비즈니스 캘린더 목업</figcaption></figure></div></div></section><section class="sx"><h2><i>06</i>다음 계획</h2><p class="lrn">다음에는 신청할 때 시안 미리보기와 선호 연락 채널을 함께 받아, 확인에 걸리는 시간을 더 줄이겠습니다.</p></section>
+</article><nav class="pn" aria-label="다른 프로젝트"><a href="p01-ai.html"><small>이전 프로젝트</small><b>흩어진 고객 데이터로 온보딩 전략의 근거를 만들다</b></a><a class="nx" href="p11-graphicdesign.html"><small>다음</small><b>직접 만들기 위해 배운 디자인</b></a></nav></main><section class="ct" id="contact"><div class="w">
 <small>연락</small><h2>함께 일할 기회를 기다리고 있습니다.</h2>
 <div class="lk"><a href="mailto:wldud1355@naver.com">wldud1355@naver.com</a><a href="tel:01092061355">010-9206-1355</a></div>
 </div></section>
