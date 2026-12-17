@@ -383,16 +383,32 @@ h1,h2,h3,.sh h2,.ct h2{text-wrap:balance}
 }
 @media (prefers-reduced-motion:reduce){.split .ln>span,.hero .ph img{transform:none!important;clip-path:none!important}}
 
-/* 모바일 프로젝트 가로 넘기기 */
-.pager{display:none}
+/* 프로젝트 카드 */
+#projects{background:#E9ECEF!important}
+.posts .post{background:#fff;border:1px solid #DFE3E8;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(25,31,40,.05),0 10px 28px -16px rgba(25,31,40,.18);padding-bottom:24px;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.posts .post>*:not(.th){margin-left:22px;margin-right:22px}
+.posts .post .th{border-radius:0!important;margin:0 0 20px!important;background:#F5F6F8!important;border-bottom:1px solid #E5E8EB}
+.posts .post:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(25,31,40,.06),0 18px 36px -16px rgba(25,31,40,.24)}
+.posts .post:hover .th{background:#F5F6F8!important}
+.posts .post h3{color:var(--ink);font-weight:700}
+.posts .post p{color:var(--text)}
+.tabrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #D1D6DB;margin-bottom:28px}
+.tabrow .tabs{border-bottom:0!important;margin:0!important}
+.pnav,.pbar{display:none}
 @media(max-width:720px){
- .posts{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .posts{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .posts::-webkit-scrollbar{display:none}
- .posts .post{flex:0 0 80%;scroll-snap-align:start;min-width:0}
- .posts .post .th{aspect-ratio:4/3}
+ .posts .post{flex:0 0 78%;scroll-snap-align:start;min-width:0;padding-bottom:20px}
+ .posts .post>*:not(.th){margin-left:18px;margin-right:18px}
+ .posts .post .th{aspect-ratio:4/3;margin-bottom:16px!important}
  .posts .post h3{font-size:18px}
- .pager{display:block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--mute)}
- .pager .cur{color:var(--ink)}
+ .posts .post:hover{transform:none}
+ .tabrow .tabs{flex:1}
+ .pnav{display:flex;gap:8px;padding-bottom:8px;flex:none}
+ .pnav button{width:40px;height:40px;border-radius:50%;border:1px solid #D1D6DB;background:#fff;color:var(--ink);font:inherit;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+ .pnav button:disabled{opacity:.35;cursor:default}
+ .pbar{display:block;position:relative;height:4px;border-radius:4px;background:#D1D6DB;margin-top:10px;overflow:hidden}
+ .pbar i{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--ink);transition:transform .15s}
 }
 </style>
 </head>
@@ -433,9 +449,9 @@ h1,h2,h3,.sh h2,.ct h2{text-wrap:balance}
 </div></div></section>
 <section class="sec gray" id="projects"><div class="w">
 <div class="sh"><small>프로젝트</small><h2>문제를 풀어 온 기록</h2><p>프로젝트마다 기존 방식, 고객 인사이트, 실행, 성과 순으로 정리했습니다.</p></div>
-<div class="tabs" role="group" aria-label="분류별 보기"><button type="button" aria-pressed="true" data-f="all">전체</button><button type="button" aria-pressed="false" data-f="promo">프로모션</button><button type="button" aria-pressed="false" data-f="content">콘텐츠</button><button type="button" aria-pressed="false" data-f="data">데이터</button></div>
+<div class="tabrow"><div class="tabs" role="group" aria-label="분류별 보기"><button type="button" aria-pressed="true" data-f="all">전체</button><button type="button" aria-pressed="false" data-f="promo">프로모션</button><button type="button" aria-pressed="false" data-f="content">콘텐츠</button><button type="button" aria-pressed="false" data-f="data">데이터</button></div><div class="pnav"><button type="button" class="pv" aria-label="이전 프로젝트">←</button><button type="button" class="nv" aria-label="다음 프로젝트">→</button></div></div>
 
-<div class="posts" aria-label="프로젝트 목록"><a class="post c-promo" data-cat="promo" href="p06-succession.html"><div class="th"><img src="images/86ffc9d4b54b72e7f35a8466a16c6e8a.png" alt="" loading="lazy"></div><span class="cat">B2B 리드</span><h3>세미나 리드를 신청 단계에서 먼저 확보하다</h3><p>세미나가 끝난 뒤 종이 설문으로 받던 제휴 리드를, 신청하는 순간 자동 문자로 보내는 사전 설문으로 받았습니다. 참여 혜택으로 컨설팅 툴과 온라인 강의를 제공했습니다.</p></a><a class="post c-promo" data-cat="promo" href="p04-hiphraza.html"><div class="th"><img src="images/07b9f7150ffa3da0243a896727b4672d.jpg" alt="" loading="lazy"></div><span class="cat">프로모션·광고</span><h3>오픈 행사와 시즌 프로모션, 고객이 매장에 올 이유를 만들다</h3><p>울산·포항·구미·달서 등 신규 매장 오픈 행사의 PM을 맡고, 오픈런에서 착안한 시즌 프로모션 런세일을 기획했습니다.</p></a><a class="post c-content" data-cat="content" href="p05-arklink.html"><div class="th"><img src="images/9cd67ed2554a0e0f7879345312bf7946.jpg" alt="" loading="lazy"></div><span class="cat">콘텐츠·PR</span><h3>광고 의존을 줄이고, 자연 유입 콘텐츠로 문의를 늘리다</h3><p>비정상 클릭으로 광고 예산이 1시간 만에 소진되던 상황에서, 피해자 인터뷰·수법 분석 콘텐츠와 주 2회 보도자료로 자연 유입을 만들었습니다.</p></a><a class="post c-content" data-cat="content" href="p08-staracademy.html"><div class="th"><img src="images/db89cff1577b0ddd9d57be58e2dcbdef.png" alt="" loading="lazy"></div><span class="cat">콘텐츠·플랫폼</span><h3>직접 만든 교육 콘텐츠, 데이터로 다시 설계하다</h3><p>교육 플랫폼을 개방형으로 바꾸고 영상 50편 이상을 직접 만든 뒤, 6개월 시청 데이터로 점검해 2027년 콘텐츠를 다시 설계했습니다.</p></a><a class="post c-data" data-cat="data" href="p01-ai.html"><div class="th"><img src="images/71292d89573d4fbb35f3f5b92faf2a8d.png" alt="" loading="lazy"></div><span class="cat">데이터·기획</span><h3>세무사가 첫 의뢰를 내기까지, 여정 데이터로 사업계획을 짜다</h3><p>세무사가 처음 들어와 제휴하고 첫 의뢰를 내기까지의 여정을 분석해, 첫 의뢰가 제휴 직후 3개월에 몰린다는 사실을 찾고 2027년 사업계획을 설계했습니다.</p></a><a class="post c-data" data-cat="data" href="p09-calendar365.html"><div class="th"><img src="images/3c1af277abdbb8f3b8609d9cfb00bf47.png" alt="" loading="lazy"></div><span class="cat">자동화</span><h3>맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다</h3><p>사무소마다 다른 시안을 건별로 확인받던 방식을, 고객이 직접 보고 수정을 요청하는 웹 페이지로 바꿨습니다. 디자이너 1명으로 전체 주문을 처리했습니다.</p></a></div>
+<div class="posts" aria-label="프로젝트 목록"><a class="post c-promo" data-cat="promo" href="p06-succession.html"><div class="th"><img src="images/86ffc9d4b54b72e7f35a8466a16c6e8a.png" alt="" loading="lazy"></div><span class="cat">B2B 리드</span><h3>세미나 프로모션으로 제휴 리드를 6배 늘리다</h3><p>세미나가 끝난 뒤에야 받던 제휴 리드를 신청 단계로 앞당기고, 인기 강사 강의와 컨설팅 툴을 혜택으로 걸어 제휴 리드를 약 6배 늘렸습니다.</p></a><a class="post c-promo" data-cat="promo" href="p04-hiphraza.html"><div class="th"><img src="images/07b9f7150ffa3da0243a896727b4672d.jpg" alt="" loading="lazy"></div><span class="cat">프로모션·광고</span><h3>오픈 행사와 시즌 프로모션, 고객이 매장에 올 이유를 만들다</h3><p>울산·포항·구미·달서 등 신규 매장 오픈 행사의 PM을 맡고, 오픈런에서 착안한 시즌 프로모션 런세일을 기획했습니다.</p></a><a class="post c-content" data-cat="content" href="p05-arklink.html"><div class="th"><img src="images/9cd67ed2554a0e0f7879345312bf7946.jpg" alt="" loading="lazy"></div><span class="cat">콘텐츠·PR</span><h3>광고 의존을 줄이고, 자연 유입 콘텐츠로 문의를 늘리다</h3><p>비정상 클릭으로 광고 예산이 1시간 만에 소진되던 상황에서, 피해자 인터뷰·수법 분석 콘텐츠와 주 2회 보도자료로 자연 유입을 만들었습니다.</p></a><a class="post c-content" data-cat="content" href="p08-staracademy.html"><div class="th"><img src="images/db89cff1577b0ddd9d57be58e2dcbdef.png" alt="" loading="lazy"></div><span class="cat">콘텐츠·플랫폼</span><h3>직접 만든 교육 콘텐츠, 데이터로 다시 설계하다</h3><p>교육 플랫폼을 개방형으로 바꾸고 영상 50편 이상을 직접 만든 뒤, 6개월 시청 데이터로 점검해 2027년 콘텐츠를 다시 설계했습니다.</p></a><a class="post c-data" data-cat="data" href="p01-ai.html"><div class="th"><img src="images/71292d89573d4fbb35f3f5b92faf2a8d.png" alt="" loading="lazy"></div><span class="cat">데이터·기획</span><h3>세무사가 첫 의뢰를 내기까지, 여정 데이터로 사업계획을 짜다</h3><p>세무사가 처음 들어와 제휴하고 첫 의뢰를 내기까지의 여정을 분석해, 첫 의뢰가 제휴 직후 3개월에 몰린다는 사실을 찾고 2027년 사업계획을 설계했습니다.</p></a><a class="post c-data" data-cat="data" href="p09-calendar365.html"><div class="th"><img src="images/3c1af277abdbb8f3b8609d9cfb00bf47.png" alt="" loading="lazy"></div><span class="cat">자동화</span><h3>맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다</h3><p>사무소마다 다른 시안을 건별로 확인받던 방식을, 고객이 직접 보고 수정을 요청하는 웹 페이지로 바꿨습니다. 디자이너 1명으로 전체 주문을 처리했습니다.</p></a></div><div class="pbar" aria-hidden="true"><i></i></div>
 </div></section>
 <section class="sec" id="design"><div class="w">
 <div class="sh"><h2>직접 만들기 위해 배운 디자인</h2><p>대행사에 맡기던 제작을 직접 하기 위해 4개월간 편집, 패키지, 일러스트를 익혔습니다.</p></div>
@@ -502,16 +518,21 @@ document.querySelectorAll('.cmpx').forEach(function(c){
   var r=c.querySelector('input');function set(){c.style.setProperty('--x',r.value+'%');}
   r.addEventListener('input',set);set();
 });
-/* 모바일 프로젝트 넘기기 위치 표시 */
-(function(){var sc=document.querySelector('.posts'),pg=document.querySelector('.pager');if(!sc||!pg)return;
-  var cur=pg.querySelector('.cur'),tot=pg.querySelector('.tot2');
-  function vis(){return [].filter.call(sc.children,function(c){return !c.classList.contains('is-hidden');});}
-  function upd(){var v=vis();tot.textContent=v.length;var x=sc.scrollLeft,best=0,bd=1e9;
-    v.forEach(function(c,i){var d=Math.abs(c.offsetLeft-sc.offsetLeft-20-x);if(d<bd){bd=d;best=i;}});
-    if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4)best=v.length-1;cur.textContent=v.length?best+1:0;}
+/* 모바일 프로젝트 넘기기 */
+(function(){var sc=document.querySelector('.posts'),bar=document.querySelector('.pbar i'),pv=document.querySelector('.pnav .pv'),nv=document.querySelector('.pnav .nv');if(!sc)return;
+  function upd(){var max=sc.scrollWidth-sc.clientWidth;if(bar){var w=sc.clientWidth/Math.max(sc.scrollWidth,1);bar.style.width=(w*100)+'%';bar.style.transform='translateX('+(max>0?sc.scrollLeft/max*(1/w-1)*100:0)+'%)';}
+    if(pv)pv.disabled=sc.scrollLeft<4;if(nv)nv.disabled=sc.scrollLeft>=max-4;}
+  function step(dir){var c=[].filter.call(sc.children,function(x){return !x.classList.contains('is-hidden');})[0];var w=c?c.getBoundingClientRect().width+14:sc.clientWidth*.8;sc.scrollBy({left:dir*w,behavior:'smooth'});}
+  if(pv)pv.addEventListener('click',function(){step(-1);});if(nv)nv.addEventListener('click',function(){step(1);});
   sc.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
   document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){sc.scrollLeft=0;setTimeout(upd,0);});});
-  upd();})();
+  upd();
+  /* 처음 보일 때 살짝 밀었다 돌아오기 */
+  if(mo&&matchMedia('(max-width:720px)').matches&&'IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){
+      [].slice.call(sc.children,0,3).forEach(function(c){if(c.animate)c.animate([{transform:'translateX(0)'},{transform:'translateX(-56px)'},{transform:'translateX(0)'}],{duration:1100,easing:'cubic-bezier(.45,0,.2,1)'});});},700);}},{threshold:.6});
+    o.observe(sc);}
+})();
 /* 회전 갤러리 */
 document.querySelectorAll('.ring').forEach(function(ring){
   var inner=ring.querySelector('.ring-in'),rot=0,vel=0,dragging=false,sx=0,moved=0,idle=true,vis=false,lastX=0;
