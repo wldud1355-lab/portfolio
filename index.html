@@ -410,6 +410,98 @@ h1,h2,h3,.sh h2,.ct h2{text-wrap:balance}
  .pbar{display:block;position:relative;height:4px;border-radius:4px;background:#D1D6DB;margin-top:10px;overflow:hidden}
  .pbar i{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--ink);transition:transform .15s}
 }
+
+/* ---- 첫 화면 v2: 전환 경로 ---- */
+.hero{background:#14171D;color:#fff;padding:84px 0 76px;position:relative;overflow:hidden}
+.hero .hg{grid-template-columns:1fr 300px;gap:64px;align-items:end}
+.hero .who{color:#FFD16E!important;font-size:16px;letter-spacing:-.01em}
+.hero h1{color:#fff;font-size:60px;line-height:1.2;letter-spacing:-.04em;margin:0}
+.hero .sub{color:rgba(255,255,255,.7);font-size:18px;line-height:1.7;margin:26px 0 0}
+.hero .btns{margin-top:34px}
+.hero .btns .p{background:#FFD16E;color:#14171D}
+.hero .btns .s{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.hero .btns .s:hover{box-shadow:inset 0 0 0 1.5px #FFD16E;color:#FFD16E}
+.hero .ph{width:300px;aspect-ratio:4/5;border-radius:24px;background:#2A2E36}
+
+.route{position:relative;display:grid;grid-template-columns:repeat(3,1fr) 120px;margin-top:72px;padding-top:34px}
+.route .rl{position:absolute;left:8px;right:0;top:7px;height:2px;background:#FFD16E;transform-origin:left center}
+.route .rl::after{content:'';position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-left:11px solid #FFD16E;border-right:0}
+.route::before{content:'';position:absolute;left:8px;right:0;top:7px;height:2px;background:rgba(255,255,255,.14)}
+.rn{position:relative;display:block;padding-right:28px;color:#fff}
+.rn::before{content:'';position:absolute;left:0;top:-34px;width:16px;height:16px;border-radius:50%;background:#14171D;border:2px solid #FFD16E;box-sizing:border-box;transition:background .3s}
+.rn small{display:block;font-size:14px;font-weight:600;color:rgba(255,255,255,.55)}
+.rn b{display:block;margin:8px 0 6px;font-size:44px;font-weight:600;letter-spacing:-.035em;line-height:1.05;color:#FFD16E;font-variant-numeric:tabular-nums}
+.rn>span{display:block;font-size:15px;font-weight:500;color:rgba(255,255,255,.82);line-height:1.5}
+.rn i{font-style:normal;display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.25);transition:color .2s,border-color .2s}
+.rn:hover i{color:#FFD16E;border-color:#FFD16E}
+.rn:hover::before,.rn.on::before{background:#FFD16E}
+.rn:focus-visible{outline-color:#FFD16E}
+
+/* 움직임: 선이 그려지고, 지나가는 지점마다 켜짐 */
+.anim .route .rl{transform:scaleX(0);transition:transform 1.7s cubic-bezier(.65,0,.35,1)}
+.anim .route.go .rl{transform:scaleX(1)}
+.anim .rn{opacity:.18;transform:translateY(8px);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.anim .rn.on{opacity:1;transform:none}
+
+@media(max-width:720px){
+ .hero{padding:36px 0 56px}
+ .hero .hg{grid-template-columns:1fr;gap:24px}
+ .hero .ph{order:-1;width:112px;aspect-ratio:1;border-radius:20px}
+ .hero h1{font-size:34px}.hero .sub{font-size:16px}
+ .route{grid-template-columns:1fr;margin-top:44px;padding:0 0 0 34px;row-gap:28px}
+ .route .rl{left:7px;right:auto;top:8px;bottom:0;width:2px;height:auto;transform-origin:center top}
+ .route .rl::after{right:auto;left:-6px;top:auto;bottom:-2px;border:7px solid transparent;border-top:11px solid #FFD16E;border-bottom:0}
+ .anim .route .rl{transform:scaleY(0)}.anim .route.go .rl{transform:scaleY(1)}
+ .rn::before{left:-34px;top:2px}
+ .route::before{left:7px;right:auto;top:8px;bottom:0;width:2px;height:auto}
+ .rn b{font-size:36px}
+ .route .end{display:none}
+}
+@media (prefers-reduced-motion:reduce){.route .rl{transform:none!important}.rn{opacity:1!important;transform:none!important}}
+
+/* 첫 화면 위에서는 상단 메뉴도 어둡게 */
+.hd.ondark{background:#14171D;backdrop-filter:none}
+.hd.ondark b,.hd.ondark nav a,.hd.ondark .cta{color:#fff}
+.hd.ondark nav a:hover,.hd.ondark .cta:hover{color:#FFD16E}
+.hd.ondark .cta{border-color:#FFD16E}
+.hd.ondark.scrolled{box-shadow:none}
+
+/* ---- v23: 밝은 배경 A안 (사진이 경로 끝) ---- */
+.hero{background:#FAF7F0;color:#191F28}
+.hero h1{color:#191F28}.hero .sub{color:#4E5968}
+.hero .who{color:#191F28!important}
+.hero .btns .p{background:#191F28;color:#fff}
+.hero .btns .s{color:#191F28;box-shadow:inset 0 0 0 1.5px #D1D6DB}.hero .btns .s:hover{color:#191F28;box-shadow:inset 0 0 0 1.5px #191F28}
+.route .rl{background:#191F28}.route .rl::after{border-left-color:#191F28}.route::before{background:#E5E8EB}
+.rn{color:#191F28}.rn::before{background:#FAF7F0;border-color:#191F28}
+.rn:hover::before,.rn.on::before{background:#FFD16E}
+.rn small{color:#8B95A1}.rn>span{color:#333D4B}
+.rn b{color:#191F28;display:inline-block;background:linear-gradient(transparent 62%,#FFD16E 62%,#FFD16E 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size .6s cubic-bezier(.16,1,.3,1) .5s}
+.rn.on b,html:not(.anim) .rn b{background-size:100% 100%}
+.rn i{color:#6B7684;border-color:#D1D6DB}.rn:hover i{color:#191F28;border-color:#191F28}
+.hd.ondark{background:#FAF7F0}.hd.ondark b,.hd.ondark nav a,.hd.ondark .cta{color:#191F28}.hd.ondark .cta{border-color:#BF4E1A}
+.bw{filter:grayscale(1) contrast(1.05)}
+@media(max-width:720px){.route .rl::after{border-top-color:#191F28;border-left-color:transparent}}
+
+.hero .hg{grid-template-columns:1fr}
+.hero h1{font-size:72px}
+.route{grid-template-columns:repeat(3,1fr) 190px;margin-top:56px}
+.route .rl,.route::before{right:200px}
+.route .end{position:relative;top:-126px;display:flex;flex-direction:column;align-items:center;justify-self:end}
+.route .end img{width:176px;height:176px;border-radius:50%;object-fit:cover;object-position:center 22%;box-shadow:0 0 0 6px #FAF7F0,0 0 0 8px #191F28}
+.route .end b{margin-top:14px;font-size:15px;font-weight:700}
+.anim .route .end{opacity:0;transform:scale(.85);transition:opacity .6s cubic-bezier(.16,1,.3,1) 1.5s,transform .6s cubic-bezier(.16,1,.3,1) 1.5s}
+.anim .route.go .end{opacity:1;transform:none}
+@media(max-width:720px){.hero h1{font-size:34px}.route{grid-template-columns:1fr}.route .rl,.route::before{right:auto}}
+
+/* 사진: 데스크톱은 경로 끝, 모바일은 이름 옆 */
+.hero .who .av2{display:none}
+@media(max-width:720px){
+ .hero .who{display:flex;align-items:center;gap:14px}
+ .hero .who .av2{display:block;width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:center 22%}
+ .route .end{display:none!important}
+}
+@media(max-width:720px){.route{row-gap:22px}.rn b{font-size:32px;margin:6px 0 4px}.rn i{display:none}}
 </style>
 </head>
 <body>
@@ -420,13 +512,18 @@ h1,h2,h3,.sh h2,.ct h2{text-wrap:balance}
 <main id="top">
 <section class="hero"><div class="w hg">
 <div class="tx">
-<p class="who" data-in>마케팅 기획자 박지영</p>
+<p class="who" data-in><img class="bw av2" src="images/97f720cc9a134eaa2973a10f023174de.png" alt=""><span>마케팅 기획자 박지영</span></p>
 <h1 class="split"><span class="ln"><span>고객을 모으고,</span></span><span class="ln"><span>매출이 되는 전환까지</span></span><span class="ln"><span>직접 만듭니다.</span></span></h1>
 <p class="sub" data-in>가전 리테일, IT 스타트업, B2B 금융 서비스를 거쳤습니다. <br>매장에서는 매출을, 스타트업에서는 문의를, B2B에서는 신규 제휴를 늘렸습니다.</p>
 <div class="btns" data-in><a class="p" href="#projects">프로젝트 보기</a><a class="s" href="#career">경력 보기</a></div>
 </div>
-<div class="ph" data-in><img src="images/97f720cc9a134eaa2973a10f023174de.png" alt="박지영 사진"></div>
-</div></section>
+</div>
+<div class="w"><nav class="route" aria-label="업종별 대표 성과"><span class="rl" aria-hidden="true"></span>
+<a class="rn" href="p04-hiphraza.html"><small>가전 리테일 · LG전자 베스트샵</small><b><span class="n" data-v="120">120</span>%</b><span>신규 매장 오픈 매출 목표</span><i>프로젝트 보기</i></a>
+<a class="rn" href="p05-arklink.html"><small>IT 스타트업 · 아크링크</small><b>+<span class="n" data-v="75">75</span>%</b><span>3개월 만에 늘어난 월 문의</span><i>프로젝트 보기</i></a>
+<a class="rn" href="p06-succession.html"><small>B2B 금융 서비스 · 월드클래스금융</small><b>약 <span class="n" data-v="6">6</span>배</b><span>세미나 제휴 리드</span><i>프로젝트 보기</i></a>
+<span class="end"><img class="bw" src="images/97f720cc9a134eaa2973a10f023174de.png" alt="박지영 사진"><b>박지영</b></span></nav></div>
+</section>
 <section class="sec" id="career"><div class="w">
 <div class="sh"><small>경력</small><h2>업종이 바뀌어도,<br>일하는 방식은 같았습니다</h2><p class="story">가전 리테일에서는 프로모션과 오픈 행사를, IT 스타트업에서는 콘텐츠와 PR을, B2B 금융 서비스에서는 리드 확보와 고객 데이터 분석을 맡았습니다. 매번 고객이 멈춘 지점을 찾는 데서 시작했습니다.</p></div>
 <div class="box">
@@ -548,4 +645,25 @@ document.querySelectorAll('.ring').forEach(function(ring){
   draw();requestAnimationFrame(loop);
 });
 })();
-</script></body></html>
+</script><script>
+(function(){
+var d=document.documentElement,rt=document.querySelector('.route');if(!rt)return;
+var ns=rt.querySelectorAll('.rn'),hero=document.querySelector('.hero'),hd=document.querySelector('.hd');
+/* 첫 화면 위에 있을 때 상단 메뉴를 어둡게 */
+function dark(){if(hd&&hero)hd.classList.toggle('ondark',scrollY<hero.offsetHeight-hd.offsetHeight);}
+addEventListener('scroll',dark,{passive:true});dark();
+if(!d.classList.contains('anim')){ns.forEach(function(n){n.classList.add('on');});return;}
+var mob=matchMedia('(max-width:720px)').matches,t0=performance.now(),done=false;
+function count(n){var t=n.querySelector('.n'),end=parseFloat(t.getAttribute('data-v')),st=null,dur=900;
+ function f(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/dur),e=1-Math.pow(1-p,3);t.textContent=Math.round(end*e);if(p<1)requestAnimationFrame(f);}
+ requestAnimationFrame(f);}
+ns.forEach(function(n){n.querySelector('.n').textContent='0';});
+function go(){if(done)return;done=true;
+ var wait=Math.max(150,950-(performance.now()-t0)),dur=1700,pos=mob?[0,.4,.62]:[0,.38,.56];
+ setTimeout(function(){rt.classList.add('go');
+  ns.forEach(function(n,i){setTimeout(function(){n.classList.add('on');count(n);},dur*pos[i]+40);});},wait);}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go();io.disconnect();}});},{threshold:.35});io.observe(rt);}
+else go();
+})();
+</script>
+</body></html>
