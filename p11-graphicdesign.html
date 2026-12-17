@@ -193,6 +193,17 @@ h1{font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1.18}
 .dg a.wide{grid-column:span 2}.dg a.wide .im{aspect-ratio:16/9}
 .more{text-align:center;margin-top:44px}.more a{font-size:15px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
 
+.nb{white-space:nowrap}
+.d1{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.d1 .im{aspect-ratio:16/11;border-radius:24px;overflow:hidden;background:var(--bg)}
+.d1 .im img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.25,1,.5,1)}
+.d1:hover .im img{transform:scale(1.03)}
+.d1 small{display:block;font-size:16px;font-weight:700;color:var(--acc);margin-bottom:12px}
+.d1 h2{margin:0 0 16px;font-size:36px;font-weight:600;color:var(--ink);letter-spacing:-.035em;line-height:1.3}
+.d1 p{margin:0 0 14px;font-size:17px;line-height:1.7;font-weight:500}
+.d1 .ls{font-size:14.5px;color:var(--mute)}
+.d1 .go{display:inline-block;margin-top:10px;font-size:16px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:2px}
+.d1:hover .go{color:var(--acc);border-color:var(--acc)}
 
 body{font-family:P,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
@@ -257,7 +268,38 @@ details.ap a{text-decoration:underline;text-decoration-color:var(--line);text-un
 .anim h1[data-in]{transition-delay:.05s}.anim .sub[data-in]{transition-delay:.1s}.anim .btns[data-in]{transition-delay:.15s}
 .play [data-in]{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}}
+
+/* unslop polish: 강조색 하나, 무채색 바탕, 라벨 정리 */
+:root{--acc:#BF4E1A}
+.c-content,.c-ad,.c-promo,.c-pr,.c-data{--c:#BF4E1A;--t:#F2F4F6}
+.sh small,.ct small,.d1 small{display:none}
+h1,h2,h3,.sh h2,.ct h2{text-wrap:balance}
+.who{color:var(--mute)!important}
+.capr h3 i{background:var(--line)}
+.capr .k b{color:var(--ink)}
+.cat{color:var(--mute)!important}
+.feat .th,.post .th{background:var(--bg)!important}
+.post:hover .th img,.feat:hover .th img,.dg a:hover .im img,.d1:hover .im img{transform:none}
+.post .th,.feat .th,.d1 .im{transition:background-color .2s}
+.post:hover .th,.feat:hover .th{background:#E9ECEF!important}
+.plan-l em{color:var(--ink);font-weight:600}
+
+/* 좌측 정렬 */
+.hero{text-align:left;padding:96px 0 88px}
+.hg{display:grid;grid-template-columns:1fr 360px;gap:72px;align-items:center}
+.hero .ph{width:100%;height:auto;aspect-ratio:4/5;border-radius:28px;margin:0;background:#F1E6E1}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.hero h1{font-size:58px;line-height:1.22}
+.hero .sub{margin:28px 0 0;max-width:600px;font-size:19px}
+.hero .btns{justify-content:flex-start}
+.sh{text-align:left}.sh p{margin-left:0;margin-right:0}
+.plan-l{text-align:left;margin-left:0;margin-right:0}
+.tot{text-align:left}.more{text-align:left}
+.ct{text-align:left}.ct .lk{justify-content:flex-start}
+
 @media(max-width:720px){.w{padding:0 20px}.hd nav{display:none}.hero{padding:56px 0 40px}.ph{width:88px;height:88px}h1{font-size:42px}.sub{font-size:17px;margin-top:20px}.btns a{padding:13px 20px;font-size:15px}.stats{grid-template-columns:1fr;gap:10px;margin-top:44px}.stat{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;border-radius:22px}.stat b{font-size:34px;margin:0;order:2}.stat em{display:none}.sec{padding:72px 0}.sh{margin-bottom:32px}.sh h2{font-size:32px}.sh p{font-size:16px}.box{padding:4px 22px;border-radius:24px}.row{grid-template-columns:1fr;gap:6px;padding:22px 0}.row .co b{font-size:19px}.row .co span{font-size:14px}.row .ac{font-size:14.5px;margin-top:6px}.bento{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:22px;min-height:0;border-radius:22px}.tile.big{grid-column:span 2;min-height:0}.tile.sm{grid-column:span 1}.tile h3{font-size:18px}.tile.core h3{font-size:26px}.tile p{font-size:13.5px}.tile.sm p{display:none}.tile .k b{font-size:30px}.tile .k span{font-size:12.5px}.tabs{justify-content:flex-start;overflow:hidden;margin:0 -20px 28px;padding:0 20px}.tabs span{flex:none}.feat{grid-template-columns:1fr;gap:20px;padding:14px;border-radius:26px}.feat .tx{padding:0 8px 12px}.feat h3{font-size:24px}.feat p{font-size:15px}.posts{grid-template-columns:1fr;gap:36px}.stats{grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px}.stat{display:block;padding:20px 0 0;border-radius:0}.stat b{font-size:30px;margin-top:6px}.stat span{font-size:12px}.capr{grid-template-columns:1fr auto;gap:6px 16px;padding:22px 0}.capr h3{font-size:20px}.capr p{grid-column:1/-1;grid-row:2;font-size:14.5px}.capr .k b{font-size:30px}.plan-l{font-size:20px;margin-bottom:32px}.tabs{gap:20px;margin:0 0 28px;padding:0}.feat{padding:0 0 36px;margin-bottom:36px}.feat .tx{padding:0}h1{font-size:34px}.sh h2{font-size:27px}.stat b{font-size:28px}.capr .k b{font-size:26px}.capr h3{font-size:18px}.plan-l{font-size:18px}.dg{grid-template-columns:1fr 1fr;gap:20px 12px}.dg a.big{grid-column:span 2;grid-row:auto}.dg a.big .im{aspect-ratio:4/3;height:auto}.dg a.wide .im{aspect-ratio:4/3}
+ .d1{grid-template-columns:1fr;gap:24px}
+ .hero{padding:40px 0 64px}.hg{grid-template-columns:1fr;gap:28px}.hero .ph{order:-1;width:120px;aspect-ratio:1;border-radius:20px}.hero h1{font-size:32px}.hero .sub{font-size:16.5px}.hero .sub br{display:none}.d1 h2{font-size:27px}
  .box{padding:0;border-radius:0}.feat{padding:0 0 36px;border-radius:0;gap:20px}.feat .tx{padding:0}
  .hd nav{display:none}
  .ct{padding:80px 0}.ct h2{font-size:27px}
@@ -270,6 +312,76 @@ details.ap a{text-decoration:underline;text-decoration-color:var(--line);text-un
  .tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
  .byline{align-items:flex-start}
 }
+
+/* ===== motion v17 ===== */
+/* 첫 화면: 제목 줄 단위 마스크, 사진 커튼 */
+.split .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.split .ln>span{display:inline-block}
+.anim .split .ln>span{transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.anim .split .ln:nth-child(2)>span{transition-delay:.09s}
+.anim .split .ln:nth-child(3)>span{transition-delay:.18s}
+.play .split .ln>span{transform:none}
+.hero .ph{overflow:hidden}
+.anim .hero .ph img{clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1.2s cubic-bezier(.77,0,.18,1) .1s,transform 1.6s cubic-bezier(.16,1,.3,1) .1s}
+.play .hero .ph img{clip-path:inset(0 0 0 0);transform:none}
+.anim .hero .who[data-in]{transition-delay:0s}
+.anim .hero .sub[data-in]{transition-delay:.32s}
+.anim .hero .btns[data-in]{transition-delay:.42s}
+
+/* 스크롤 등장: 화면에 들어올 때 한 번 */
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 80ms)}
+.anim .rv.in{opacity:1;transform:none}
+
+/* 막대그래프가 자라남 */
+.anim .bars i{transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.anim .bars div:nth-child(2) i{transition-delay:.06s}.anim .bars div:nth-child(3) i{transition-delay:.12s}
+.anim .bars div:nth-child(4) i{transition-delay:.18s}.anim .bars div:nth-child(5) i{transition-delay:.24s}
+.anim .bars div:nth-child(6) i{transition-delay:.3s}.anim .bars div:nth-child(7) i{transition-delay:.36s}
+.anim .bars div:nth-child(8) i{transition-delay:.42s}
+.anim .bars.in i{transform:none}
+/* 여정 선이 그려짐 */
+.jr li{border-top-color:transparent!important}
+.jr li::after{content:'';position:absolute;left:0;right:0;top:-3px;height:3px;background:var(--line);transform-origin:left}
+.jr li.hot::after{background:var(--c)}
+.anim .jr li::after{transform:scaleX(0);transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.anim .jr li:nth-child(2)::after{transition-delay:.25s}.anim .jr li:nth-child(3)::after{transition-delay:.5s}.anim .jr li:nth-child(4)::after{transition-delay:.75s}
+.anim .jr.in li::after{transform:none}
+.jr li::before{z-index:1}
+
+/* 기존 ↔ 변경 드래그 비교 */
+.cmpx{position:relative;margin-top:14px;aspect-ratio:4/3;max-height:520px;border-radius:16px;background:var(--bg);overflow:hidden;user-select:none;--x:50%}
+.cmpx figure{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.cmpx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;pointer-events:none}
+.cmpx .after{clip-path:inset(0 0 0 var(--x));background:var(--bg)}
+.cmpx .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.cmpx .bar::after{content:'↔';position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.cmpx .tag{position:absolute;top:14px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff;color:var(--mute);pointer-events:none}
+.cmpx .tag.l{left:14px}.cmpx .tag.r{right:14px;color:#fff;background:var(--c)}
+.cmpx input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.cmpx input:focus-visible~.bar::after{outline:3px solid var(--acc);outline-offset:3px}
+.cmpx-hint{font-size:13px;color:var(--mute);margin-top:8px}
+
+/* 디자인 작업 회전 갤러리 */
+.ringwrap{position:relative;margin-top:8px}
+.ring{position:relative;height:460px;perspective:1600px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.ring.drag{cursor:grabbing}
+.ring-in{position:absolute;left:50%;top:50%;width:230px;height:300px;margin:-150px 0 0 -115px;transform-style:preserve-3d;transform:rotateY(var(--r,0deg))}
+.rc{position:absolute;inset:0;display:block;transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(380px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rc .im{height:240px;border-radius:16px;overflow:hidden;background:var(--bg)}
+.rc img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rc b{display:block;margin-top:12px;font-size:15.5px;font-weight:600;color:var(--ink)}
+.rc span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.ring-hint{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px;font-size:13.5px;color:var(--mute)}
+.ring-hint a{font-size:16px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:2px}
+.ring-hint a:hover{color:var(--acc);border-color:var(--acc)}
+@media(max-width:720px){
+ .ring{height:360px;perspective:1100px}
+ .ring-in{width:150px;height:210px;margin:-105px 0 0 -75px}
+ .rc{transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(220px)}
+ .rc .im{height:160px}
+ .cmpx{aspect-ratio:3/4}
+}
+@media (prefers-reduced-motion:reduce){.split .ln>span,.hero .ph img{transform:none!important;clip-path:none!important}}
 </style>
 </head>
 <body>
@@ -283,7 +395,7 @@ details.ap a{text-decoration:underline;text-decoration-color:var(--line);text-un
 <h1>직접 만들기 위해 배운 디자인</h1>
 <p class="lede">대행사에 맡기던 제작을 직접 하기 위해 그린컴퓨터아트학원에서 4개월간 편집, 패키지, 일러스트를 익혔습니다. 실습 과정에서 만든 대표 작업 7개입니다.</p>
 <div class="byline"><div class="av"><img src="images/97f720cc9a134eaa2973a10f023174de.png" alt=""></div><div><b>박지영 · 기획, 디자인</b><span>2023.05 – 2023.09 · GTQ 1급, GTQ 일러스트 1급, 컴퓨터그래픽스운용기능사</span></div></div>
-<div class="body"><section class="dsec"><h2>ANIMAL RUN <span style="font-weight:500;color:var(--mute);font-size:.75em">기부 마라톤 리플렛</span></h2><p>멸종위기 동물 기부 마라톤의 리플렛을 기획하고 디자인했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/9d0dbfe94f2ef9fc2c49a660d2cf9b11.jpg" aria-label="커버, 기부 마라톤 브랜딩 크게 보기"><img src="images/9d0dbfe94f2ef9fc2c49a660d2cf9b11.jpg" alt="커버, 기부 마라톤 브랜딩" loading="lazy"></button><figcaption>커버, 기부 마라톤 브랜딩</figcaption></figure><figure><button type="button" class="im" data-zoom="images/6015595c6bd50c2d2c719017211d5c3a.jpg" aria-label="기획 의도, 콘셉트와 메인 컬러 크게 보기"><img src="images/6015595c6bd50c2d2c719017211d5c3a.jpg" alt="기획 의도, 콘셉트와 메인 컬러" loading="lazy"></button><figcaption>기획 의도, 콘셉트와 메인 컬러</figcaption></figure><figure><button type="button" class="im" data-zoom="images/23384a9792faeed6e38438f52f5681bc.jpg" aria-label="리플렛 앞면과 펼침면 크게 보기"><img src="images/23384a9792faeed6e38438f52f5681bc.jpg" alt="리플렛 앞면과 펼침면" loading="lazy"></button><figcaption>리플렛 앞면과 펼침면</figcaption></figure><figure><button type="button" class="im" data-zoom="images/b9be1698e66457b1723ff0df3e19298b.jpg" aria-label="리플렛 스탠드 전시 목업 크게 보기"><img src="images/b9be1698e66457b1723ff0df3e19298b.jpg" alt="리플렛 스탠드 전시 목업" loading="lazy"></button><figcaption>리플렛 스탠드 전시 목업</figcaption></figure></div></section><section class="dsec"><h2>하이프라자 <span style="font-weight:500;color:var(--mute);font-size:.75em">기업 브로슈어</span></h2><p>LG전자 베스트샵을 운영하는 유통 전문 회사의 소개 브로슈어입니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/7973c98dba30ed0f6e365319677d5b34.jpg" aria-label="커버, 회사 소개 크게 보기"><img src="images/7973c98dba30ed0f6e365319677d5b34.jpg" alt="커버, 회사 소개" loading="lazy"></button><figcaption>커버, 회사 소개</figcaption></figure><figure><button type="button" class="im" data-zoom="images/22197c414228a0bdd45e63e0cf67b6ef.jpg" aria-label="기획 의도, 개요와 콘셉트 크게 보기"><img src="images/22197c414228a0bdd45e63e0cf67b6ef.jpg" alt="기획 의도, 개요와 콘셉트" loading="lazy"></button><figcaption>기획 의도, 개요와 콘셉트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/d2480585606c9382a430f4411d92dd72.jpg" aria-label="내지 스프레드, 매장과 서비스 소개 크게 보기"><img src="images/d2480585606c9382a430f4411d92dd72.jpg" alt="내지 스프레드, 매장과 서비스 소개" loading="lazy"></button><figcaption>내지 스프레드, 매장과 서비스 소개</figcaption></figure><figure><button type="button" class="im" data-zoom="images/f08e58e2a76c3d36d99249ad271e2e29.jpg" aria-label="브로슈어와 명함 세트 목업 크게 보기"><img src="images/f08e58e2a76c3d36d99249ad271e2e29.jpg" alt="브로슈어와 명함 세트 목업" loading="lazy"></button><figcaption>브로슈어와 명함 세트 목업</figcaption></figure></div></section><section class="dsec"><h2>밀레의 공방 <span style="font-weight:500;color:var(--mute);font-size:.75em">모바일 상세페이지</span></h2><p>페스츄리약과의 모바일 상세페이지를 소비자 리뷰 기반으로 설계했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/bff18b838430f4f5a6ea1cf7fde16850.jpg" aria-label="모바일 상세페이지 목업 크게 보기"><img src="images/bff18b838430f4f5a6ea1cf7fde16850.jpg" alt="모바일 상세페이지 목업" loading="lazy"></button><figcaption>모바일 상세페이지 목업</figcaption></figure><figure><button type="button" class="im" data-zoom="images/895226e3556f7b8e48f435db9ef41343.jpg" aria-label="첫 화면 메인 타이틀 크게 보기"><img src="images/895226e3556f7b8e48f435db9ef41343.jpg" alt="첫 화면 메인 타이틀" loading="lazy"></button><figcaption>첫 화면 메인 타이틀</figcaption></figure><figure><button type="button" class="im" data-zoom="images/e53f089c2ba4257b47e61eb3b865e323.jpg" aria-label="리뷰 기반 설득 포인트 크게 보기"><img src="images/e53f089c2ba4257b47e61eb3b865e323.jpg" alt="리뷰 기반 설득 포인트" loading="lazy"></button><figcaption>리뷰 기반 설득 포인트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/0709730f3b41604c969cee5eae80f8a3.jpg" aria-label="HACCP와 브랜드 스토리 안내 크게 보기"><img src="images/0709730f3b41604c969cee5eae80f8a3.jpg" alt="HACCP와 브랜드 스토리 안내" loading="lazy"></button><figcaption>HACCP와 브랜드 스토리 안내</figcaption></figure></div></section><section class="dsec"><h2>LEGO CITY <span style="font-weight:500;color:var(--mute);font-size:.75em">인포그래픽 포스터</span></h2><p>15년간 이어진 모듈형 빌딩 시리즈를 인포그래픽 포스터로 정리했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/436818f58c1f1522e1ef3444c3e270df.jpg" aria-label="커버, 모듈형 빌딩 시리즈 크게 보기"><img src="images/436818f58c1f1522e1ef3444c3e270df.jpg" alt="커버, 모듈형 빌딩 시리즈" loading="lazy"></button><figcaption>커버, 모듈형 빌딩 시리즈</figcaption></figure><figure><button type="button" class="im" data-zoom="images/31d2d0e00fcedb48426c2af3a1994ad1.jpg" aria-label="조립 구조 인포그래픽 크게 보기"><img src="images/31d2d0e00fcedb48426c2af3a1994ad1.jpg" alt="조립 구조 인포그래픽" loading="lazy"></button><figcaption>조립 구조 인포그래픽</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8cac650ce017710dbec913a951f07d0a.jpg" aria-label="건물별 디자인 포인트 크게 보기"><img src="images/8cac650ce017710dbec913a951f07d0a.jpg" alt="건물별 디자인 포인트" loading="lazy"></button><figcaption>건물별 디자인 포인트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/f53cc7741e719bce8f25dfbece075c1a.jpg" aria-label="아이소메트릭 포스터 완성본 크게 보기"><img src="images/f53cc7741e719bce8f25dfbece075c1a.jpg" alt="아이소메트릭 포스터 완성본" loading="lazy"></button><figcaption>아이소메트릭 포스터 완성본</figcaption></figure></div></section><section class="dsec"><h2>Friends <span style="font-weight:500;color:var(--mute);font-size:.75em">포스터 달력</span></h2><p>인테리어 오브제로 쓰는 2024 포스터 달력을 일러스트로 작업했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/95ea35eb25ed0952e390347f8c18c6b8.jpg" aria-label="커버, 포스터 달력 크게 보기"><img src="images/95ea35eb25ed0952e390347f8c18c6b8.jpg" alt="커버, 포스터 달력" loading="lazy"></button><figcaption>커버, 포스터 달력</figcaption></figure><figure><button type="button" class="im" data-zoom="images/21da567214635105e2635d5a8bcdf58d.jpg" aria-label="기획 의도와 디자인 콘셉트 크게 보기"><img src="images/21da567214635105e2635d5a8bcdf58d.jpg" alt="기획 의도와 디자인 콘셉트" loading="lazy"></button><figcaption>기획 의도와 디자인 콘셉트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8b0bdc2257c650af7d180cc264020931.jpg" aria-label="1월부터 6월까지 월별 일러스트 크게 보기"><img src="images/8b0bdc2257c650af7d180cc264020931.jpg" alt="1월부터 6월까지 월별 일러스트" loading="lazy"></button><figcaption>1월부터 6월까지 월별 일러스트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8fb6995a1d638773d4a26ff2f892b35f.jpg" aria-label="데스크와 행잉 전시 목업 크게 보기"><img src="images/8fb6995a1d638773d4a26ff2f892b35f.jpg" alt="데스크와 행잉 전시 목업" loading="lazy"></button><figcaption>데스크와 행잉 전시 목업</figcaption></figure></div></section><section class="dsec"><h2>forest <span style="font-weight:500;color:var(--mute);font-size:.75em">패키지</span></h2><p>내추럴 콘셉트의 얼룩제거제 패키지와 용기를 디자인했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/19cfc6a637ce38760d7332d610e137a8.jpg" aria-label="커버, 브랜드 콘셉트 크게 보기"><img src="images/19cfc6a637ce38760d7332d610e137a8.jpg" alt="커버, 브랜드 콘셉트" loading="lazy"></button><figcaption>커버, 브랜드 콘셉트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/28fec1eda1ef9dbac4ceec78d968ea31.jpg" aria-label="콘셉트, 모티프, 컬러 크게 보기"><img src="images/28fec1eda1ef9dbac4ceec78d968ea31.jpg" alt="콘셉트, 모티프, 컬러" loading="lazy"></button><figcaption>콘셉트, 모티프, 컬러</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8d52fc713cf2faac92c2ef483880155f.jpg" aria-label="패키지 전개도와 슬로건 크게 보기"><img src="images/8d52fc713cf2faac92c2ef483880155f.jpg" alt="패키지 전개도와 슬로건" loading="lazy"></button><figcaption>패키지 전개도와 슬로건</figcaption></figure><figure><button type="button" class="im" data-zoom="images/f767df4fcb3b9ff16c1ea97c279b3647.jpg" aria-label="패키지와 스프레이 용기 완성 컷 크게 보기"><img src="images/f767df4fcb3b9ff16c1ea97c279b3647.jpg" alt="패키지와 스프레이 용기 완성 컷" loading="lazy"></button><figcaption>패키지와 스프레이 용기 완성 컷</figcaption></figure></div></section><section class="dsec"><h2>PINKING BUTTER <span style="font-weight:500;color:var(--mute);font-size:.75em">소품샵 브랜딩</span></h2><p>아웃도어 소품샵의 캐릭터와 네이밍, 굿즈까지 브랜딩했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/f81fc9810f7d549d9c4cdd029af73ede.jpg" aria-label="커버, 브랜드 캐릭터와 사인 크게 보기"><img src="images/f81fc9810f7d549d9c4cdd029af73ede.jpg" alt="커버, 브랜드 캐릭터와 사인" loading="lazy"></button><figcaption>커버, 브랜드 캐릭터와 사인</figcaption></figure><figure><button type="button" class="im" data-zoom="images/356718dcb2cf114e0e4b0a1f17c5ed12.jpg" aria-label="브랜드 키워드 크게 보기"><img src="images/356718dcb2cf114e0e4b0a1f17c5ed12.jpg" alt="브랜드 키워드" loading="lazy"></button><figcaption>브랜드 키워드</figcaption></figure><figure><button type="button" class="im" data-zoom="images/26d6ba0603390983ef64f2e19999f99f.jpg" aria-label="네이밍, 모티프, 컬러 시스템 크게 보기"><img src="images/26d6ba0603390983ef64f2e19999f99f.jpg" alt="네이밍, 모티프, 컬러 시스템" loading="lazy"></button><figcaption>네이밍, 모티프, 컬러 시스템</figcaption></figure><figure><button type="button" class="im" data-zoom="images/867520a748220864abaddf39228c6417.jpg" aria-label="에코백, 머그, 박스 굿즈 크게 보기"><img src="images/867520a748220864abaddf39228c6417.jpg" alt="에코백, 머그, 박스 굿즈" loading="lazy"></button><figcaption>에코백, 머그, 박스 굿즈</figcaption></figure></div></section></div>
+<div class="body"><section class="dsec" id="work-1" style="scroll-margin-top:90px"><h2>ANIMAL RUN <span style="font-weight:500;color:var(--mute);font-size:.75em">기부 마라톤 리플렛</span></h2><p>멸종위기 동물 기부 마라톤의 리플렛을 기획하고 디자인했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/9d0dbfe94f2ef9fc2c49a660d2cf9b11.jpg" aria-label="커버, 기부 마라톤 브랜딩 크게 보기"><img src="images/9d0dbfe94f2ef9fc2c49a660d2cf9b11.jpg" alt="커버, 기부 마라톤 브랜딩" loading="lazy"></button><figcaption>커버, 기부 마라톤 브랜딩</figcaption></figure><figure><button type="button" class="im" data-zoom="images/6015595c6bd50c2d2c719017211d5c3a.jpg" aria-label="기획 의도, 콘셉트와 메인 컬러 크게 보기"><img src="images/6015595c6bd50c2d2c719017211d5c3a.jpg" alt="기획 의도, 콘셉트와 메인 컬러" loading="lazy"></button><figcaption>기획 의도, 콘셉트와 메인 컬러</figcaption></figure><figure><button type="button" class="im" data-zoom="images/23384a9792faeed6e38438f52f5681bc.jpg" aria-label="리플렛 앞면과 펼침면 크게 보기"><img src="images/23384a9792faeed6e38438f52f5681bc.jpg" alt="리플렛 앞면과 펼침면" loading="lazy"></button><figcaption>리플렛 앞면과 펼침면</figcaption></figure><figure><button type="button" class="im" data-zoom="images/b9be1698e66457b1723ff0df3e19298b.jpg" aria-label="리플렛 스탠드 전시 목업 크게 보기"><img src="images/b9be1698e66457b1723ff0df3e19298b.jpg" alt="리플렛 스탠드 전시 목업" loading="lazy"></button><figcaption>리플렛 스탠드 전시 목업</figcaption></figure></div></section><section class="dsec" id="work-2" style="scroll-margin-top:90px"><h2>하이프라자 <span style="font-weight:500;color:var(--mute);font-size:.75em">기업 브로슈어</span></h2><p>LG전자 베스트샵을 운영하는 유통 전문 회사의 소개 브로슈어입니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/7973c98dba30ed0f6e365319677d5b34.jpg" aria-label="커버, 회사 소개 크게 보기"><img src="images/7973c98dba30ed0f6e365319677d5b34.jpg" alt="커버, 회사 소개" loading="lazy"></button><figcaption>커버, 회사 소개</figcaption></figure><figure><button type="button" class="im" data-zoom="images/22197c414228a0bdd45e63e0cf67b6ef.jpg" aria-label="기획 의도, 개요와 콘셉트 크게 보기"><img src="images/22197c414228a0bdd45e63e0cf67b6ef.jpg" alt="기획 의도, 개요와 콘셉트" loading="lazy"></button><figcaption>기획 의도, 개요와 콘셉트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/d2480585606c9382a430f4411d92dd72.jpg" aria-label="내지 스프레드, 매장과 서비스 소개 크게 보기"><img src="images/d2480585606c9382a430f4411d92dd72.jpg" alt="내지 스프레드, 매장과 서비스 소개" loading="lazy"></button><figcaption>내지 스프레드, 매장과 서비스 소개</figcaption></figure><figure><button type="button" class="im" data-zoom="images/f08e58e2a76c3d36d99249ad271e2e29.jpg" aria-label="브로슈어와 명함 세트 목업 크게 보기"><img src="images/f08e58e2a76c3d36d99249ad271e2e29.jpg" alt="브로슈어와 명함 세트 목업" loading="lazy"></button><figcaption>브로슈어와 명함 세트 목업</figcaption></figure></div></section><section class="dsec" id="work-3" style="scroll-margin-top:90px"><h2>밀레의 공방 <span style="font-weight:500;color:var(--mute);font-size:.75em">모바일 상세페이지</span></h2><p>페스츄리약과의 모바일 상세페이지를 소비자 리뷰 기반으로 설계했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/bff18b838430f4f5a6ea1cf7fde16850.jpg" aria-label="모바일 상세페이지 목업 크게 보기"><img src="images/bff18b838430f4f5a6ea1cf7fde16850.jpg" alt="모바일 상세페이지 목업" loading="lazy"></button><figcaption>모바일 상세페이지 목업</figcaption></figure><figure><button type="button" class="im" data-zoom="images/895226e3556f7b8e48f435db9ef41343.jpg" aria-label="첫 화면 메인 타이틀 크게 보기"><img src="images/895226e3556f7b8e48f435db9ef41343.jpg" alt="첫 화면 메인 타이틀" loading="lazy"></button><figcaption>첫 화면 메인 타이틀</figcaption></figure><figure><button type="button" class="im" data-zoom="images/e53f089c2ba4257b47e61eb3b865e323.jpg" aria-label="리뷰 기반 설득 포인트 크게 보기"><img src="images/e53f089c2ba4257b47e61eb3b865e323.jpg" alt="리뷰 기반 설득 포인트" loading="lazy"></button><figcaption>리뷰 기반 설득 포인트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/0709730f3b41604c969cee5eae80f8a3.jpg" aria-label="HACCP와 브랜드 스토리 안내 크게 보기"><img src="images/0709730f3b41604c969cee5eae80f8a3.jpg" alt="HACCP와 브랜드 스토리 안내" loading="lazy"></button><figcaption>HACCP와 브랜드 스토리 안내</figcaption></figure></div></section><section class="dsec" id="work-4" style="scroll-margin-top:90px"><h2>LEGO CITY <span style="font-weight:500;color:var(--mute);font-size:.75em">인포그래픽 포스터</span></h2><p>15년간 이어진 모듈형 빌딩 시리즈를 인포그래픽 포스터로 정리했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/436818f58c1f1522e1ef3444c3e270df.jpg" aria-label="커버, 모듈형 빌딩 시리즈 크게 보기"><img src="images/436818f58c1f1522e1ef3444c3e270df.jpg" alt="커버, 모듈형 빌딩 시리즈" loading="lazy"></button><figcaption>커버, 모듈형 빌딩 시리즈</figcaption></figure><figure><button type="button" class="im" data-zoom="images/31d2d0e00fcedb48426c2af3a1994ad1.jpg" aria-label="조립 구조 인포그래픽 크게 보기"><img src="images/31d2d0e00fcedb48426c2af3a1994ad1.jpg" alt="조립 구조 인포그래픽" loading="lazy"></button><figcaption>조립 구조 인포그래픽</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8cac650ce017710dbec913a951f07d0a.jpg" aria-label="건물별 디자인 포인트 크게 보기"><img src="images/8cac650ce017710dbec913a951f07d0a.jpg" alt="건물별 디자인 포인트" loading="lazy"></button><figcaption>건물별 디자인 포인트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/f53cc7741e719bce8f25dfbece075c1a.jpg" aria-label="아이소메트릭 포스터 완성본 크게 보기"><img src="images/f53cc7741e719bce8f25dfbece075c1a.jpg" alt="아이소메트릭 포스터 완성본" loading="lazy"></button><figcaption>아이소메트릭 포스터 완성본</figcaption></figure></div></section><section class="dsec" id="work-5" style="scroll-margin-top:90px"><h2>Friends <span style="font-weight:500;color:var(--mute);font-size:.75em">포스터 달력</span></h2><p>인테리어 오브제로 쓰는 2024 포스터 달력을 일러스트로 작업했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/95ea35eb25ed0952e390347f8c18c6b8.jpg" aria-label="커버, 포스터 달력 크게 보기"><img src="images/95ea35eb25ed0952e390347f8c18c6b8.jpg" alt="커버, 포스터 달력" loading="lazy"></button><figcaption>커버, 포스터 달력</figcaption></figure><figure><button type="button" class="im" data-zoom="images/21da567214635105e2635d5a8bcdf58d.jpg" aria-label="기획 의도와 디자인 콘셉트 크게 보기"><img src="images/21da567214635105e2635d5a8bcdf58d.jpg" alt="기획 의도와 디자인 콘셉트" loading="lazy"></button><figcaption>기획 의도와 디자인 콘셉트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8b0bdc2257c650af7d180cc264020931.jpg" aria-label="1월부터 6월까지 월별 일러스트 크게 보기"><img src="images/8b0bdc2257c650af7d180cc264020931.jpg" alt="1월부터 6월까지 월별 일러스트" loading="lazy"></button><figcaption>1월부터 6월까지 월별 일러스트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8fb6995a1d638773d4a26ff2f892b35f.jpg" aria-label="데스크와 행잉 전시 목업 크게 보기"><img src="images/8fb6995a1d638773d4a26ff2f892b35f.jpg" alt="데스크와 행잉 전시 목업" loading="lazy"></button><figcaption>데스크와 행잉 전시 목업</figcaption></figure></div></section><section class="dsec" id="work-6" style="scroll-margin-top:90px"><h2>forest <span style="font-weight:500;color:var(--mute);font-size:.75em">패키지</span></h2><p>내추럴 콘셉트의 얼룩제거제 패키지와 용기를 디자인했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/19cfc6a637ce38760d7332d610e137a8.jpg" aria-label="커버, 브랜드 콘셉트 크게 보기"><img src="images/19cfc6a637ce38760d7332d610e137a8.jpg" alt="커버, 브랜드 콘셉트" loading="lazy"></button><figcaption>커버, 브랜드 콘셉트</figcaption></figure><figure><button type="button" class="im" data-zoom="images/28fec1eda1ef9dbac4ceec78d968ea31.jpg" aria-label="콘셉트, 모티프, 컬러 크게 보기"><img src="images/28fec1eda1ef9dbac4ceec78d968ea31.jpg" alt="콘셉트, 모티프, 컬러" loading="lazy"></button><figcaption>콘셉트, 모티프, 컬러</figcaption></figure><figure><button type="button" class="im" data-zoom="images/8d52fc713cf2faac92c2ef483880155f.jpg" aria-label="패키지 전개도와 슬로건 크게 보기"><img src="images/8d52fc713cf2faac92c2ef483880155f.jpg" alt="패키지 전개도와 슬로건" loading="lazy"></button><figcaption>패키지 전개도와 슬로건</figcaption></figure><figure><button type="button" class="im" data-zoom="images/f767df4fcb3b9ff16c1ea97c279b3647.jpg" aria-label="패키지와 스프레이 용기 완성 컷 크게 보기"><img src="images/f767df4fcb3b9ff16c1ea97c279b3647.jpg" alt="패키지와 스프레이 용기 완성 컷" loading="lazy"></button><figcaption>패키지와 스프레이 용기 완성 컷</figcaption></figure></div></section><section class="dsec" id="work-7" style="scroll-margin-top:90px"><h2>PINKING BUTTER <span style="font-weight:500;color:var(--mute);font-size:.75em">소품샵 브랜딩</span></h2><p>아웃도어 소품샵의 캐릭터와 네이밍, 굿즈까지 브랜딩했습니다.</p><div class="figs"><figure><button type="button" class="im" data-zoom="images/f81fc9810f7d549d9c4cdd029af73ede.jpg" aria-label="커버, 브랜드 캐릭터와 사인 크게 보기"><img src="images/f81fc9810f7d549d9c4cdd029af73ede.jpg" alt="커버, 브랜드 캐릭터와 사인" loading="lazy"></button><figcaption>커버, 브랜드 캐릭터와 사인</figcaption></figure><figure><button type="button" class="im" data-zoom="images/356718dcb2cf114e0e4b0a1f17c5ed12.jpg" aria-label="브랜드 키워드 크게 보기"><img src="images/356718dcb2cf114e0e4b0a1f17c5ed12.jpg" alt="브랜드 키워드" loading="lazy"></button><figcaption>브랜드 키워드</figcaption></figure><figure><button type="button" class="im" data-zoom="images/26d6ba0603390983ef64f2e19999f99f.jpg" aria-label="네이밍, 모티프, 컬러 시스템 크게 보기"><img src="images/26d6ba0603390983ef64f2e19999f99f.jpg" alt="네이밍, 모티프, 컬러 시스템" loading="lazy"></button><figcaption>네이밍, 모티프, 컬러 시스템</figcaption></figure><figure><button type="button" class="im" data-zoom="images/867520a748220864abaddf39228c6417.jpg" aria-label="에코백, 머그, 박스 굿즈 크게 보기"><img src="images/867520a748220864abaddf39228c6417.jpg" alt="에코백, 머그, 박스 굿즈" loading="lazy"></button><figcaption>에코백, 머그, 박스 굿즈</figcaption></figure></div></section></div>
 </div></article>
 <nav class="pn" aria-label="다른 페이지"><a href="p09-calendar365.html"><small>이전 프로젝트</small><b>맞춤 달력 주문, 고객이 직접 확인하는 시스템으로 처리하다</b></a><a class="nx" href="index.html#projects"><small>목록</small><b>전체 프로젝트 보기</b></a></nav>
 </main><section class="ct" id="contact"><div class="w">
@@ -303,5 +415,62 @@ var bs=document.querySelectorAll('.tabs button');bs.forEach(function(b){b.addEve
 bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
 document.querySelectorAll('[data-cat]').forEach(function(c){var show=f==='all'||c.getAttribute('data-cat')===f;c.classList.toggle('is-hidden',!show);
 if(show&&mo&&c.animate)c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.25,1,.5,1)'});});});});
+})();
+</script><script>
+(function(){
+var d=document.documentElement,mo=d.classList.contains('anim');
+/* 스크롤 등장 대상 지정 */
+var groups=['.sh','.plan-l','.box .row','.tot','.capr','.tabs','.feat','.posts .post','.ringwrap','.ct .w>*',
+ '.a2 .crumb','.a2 h1','.a2 .lede','.a2 .meta2','.band>div','.toc>a','.part','.sx','.dsec','.art .byline','.pn'];
+groups.forEach(function(sel){
+  var els=document.querySelectorAll(sel),k=0,last=null;
+  els.forEach(function(el){
+    if(el.parentNode!==last){k=0;last=el.parentNode;}
+    el.classList.add('rv');el.style.setProperty('--d',Math.min(k++,6));
+  });
+});
+/* 숫자 카운트업 */
+function countUp(el){
+  var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,target=null;
+  while(n=walker.nextNode()){if(/\d/.test(n.nodeValue))target=n;}
+  if(!target)return;
+  var m=target.nodeValue.match(/(\d+(?:[.,]\d+)?)(?!.*\d)/);if(!m)return;
+  var raw=m[1].replace(',',''),end=parseFloat(raw),dec=(raw.split('.')[1]||'').length;
+  var pre=target.nodeValue.slice(0,m.index),post=target.nodeValue.slice(m.index+m[1].length);
+  var t0=null,dur=1300;
+  function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(2,-10*p);if(p===1)e=1;
+    target.nodeValue=pre+(end*e).toFixed(dec)+post;if(p<1)requestAnimationFrame(f);}
+  target.nodeValue=pre+(0).toFixed(dec)+post;requestAnimationFrame(f);
+}
+var nums=mo?document.querySelectorAll('.capr .k b,.band .res b,.toc em,.cmp b'):[];
+nums.forEach(function(el){el.dataset.cnt='1';});
+/* 관찰자 */
+var targets=document.querySelectorAll('.rv,.bars,.jr,[data-cnt]');
+if(!mo||!('IntersectionObserver' in window)){targets.forEach(function(el){el.classList.add('in');});}
+else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){var el=e.target;el.classList.add('in');if(el.dataset.cnt){countUp(el);delete el.dataset.cnt;}io.unobserve(el);}
+  });},{rootMargin:'0px 0px -12% 0px',threshold:0.01});
+  targets.forEach(function(el){io.observe(el);});
+}
+/* 기존 ↔ 변경 비교 */
+document.querySelectorAll('.cmpx').forEach(function(c){
+  var r=c.querySelector('input');function set(){c.style.setProperty('--x',r.value+'%');}
+  r.addEventListener('input',set);set();
+});
+/* 회전 갤러리 */
+document.querySelectorAll('.ring').forEach(function(ring){
+  var inner=ring.querySelector('.ring-in'),rot=0,vel=0,dragging=false,sx=0,moved=0,idle=true,vis=false,lastX=0;
+  function draw(){inner.style.setProperty('--r',rot+'deg');}
+  var pid=null;ring.addEventListener('pointerdown',function(e){dragging=true;idle=false;moved=0;sx=lastX=e.clientX;vel=0;pid=e.pointerId;});
+  ring.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);if(moved>6&&!ring.classList.contains('drag')){ring.classList.add('drag');try{ring.setPointerCapture(pid);}catch(_){}}rot+=dx*0.25;vel=dx*0.25;draw();});
+  function up(){if(!dragging)return;dragging=false;ring.classList.remove('drag');setTimeout(function(){idle=true;},2500);}
+  ring.addEventListener('pointerup',up);ring.addEventListener('pointercancel',up);
+  ring.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();}},true);
+  ring.addEventListener('pointerenter',function(){idle=false;});ring.addEventListener('pointerleave',function(){if(!dragging)idle=true;});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(ring);
+  function loop(){if(!dragging){if(Math.abs(vel)>0.01){rot+=vel;vel*=0.95;draw();}else if(idle&&vis&&mo){rot-=0.06;draw();}}requestAnimationFrame(loop);}
+  draw();requestAnimationFrame(loop);
+});
 })();
 </script></body></html>
